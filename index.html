@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AICT exam guide</title>
+<meta name="claude:search" content="A one-page beginner study guide for an AICT / Computer Fundamentals exam, explained in simple English with Roman Urdu help boxes and everyday examples. It covers computer basics, number conversions with a step-by-step converter, processor and memory, storage devices, input and output devices, software, operating systems, SDLC, networks, transmission modes, topologies and the assembly language example, then ends with MCQs and short and long practice questions. It reads like a revision notebook with highlighter tags.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: calm, friendly, very clear, for a first-time learner the night before an exam
+   IDEA a topper's revision notebook: highlighter tags on what matters, margin notes in Roman Urdu, worked sums
+   PICTURE the whole computer drawn as one working system (input, CPU, memory, storage, output) that maps the syllabus
+   COLOUR white paper, deep ink, one ink-blue field, highlighter yellow for "most important", soft tints for notes
+   TYPE Outfit for headings + Inter for reading
+   LAYOUT laptop: title and syllabus map across the top, sections stacked with text beside drawings; phone: one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1320);--ink:light-dark(#15203a,#e7ebf5);--mut:light-dark(#4c5874,#a9b3c9);--blue:light-dark(#1d47c9,#8fb0ff);--field:light-dark(#1d47c9,#16255a);--soft:light-dark(#eef3ff,#162038);--line:light-dark(#d5ddef,#2b3654);--hl:#ffe14d;--hlink:#2a2300;--note:light-dark(#fff3df,#2a2214);--noteink:light-dark(#5a3a00,#ffd9a0);--ok:light-dark(#0d7a43,#6fe0a4);--bad:light-dark(#b3261e,#ff9b93)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.62 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Outfit,Inter,sans-serif;line-height:1.1;letter-spacing:-.015em;margin:0 0 .5em;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,40px)}h3{font-size:22px;margin-top:1.4em}h4{font-size:18px;margin-top:1.1em}
+p{margin:.5em 0 .9em;max-width:70ch}ul,ol{padding-left:1.3em;max-width:72ch}li{margin:.25em 0}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}th{font-family:Outfit,sans-serif;font-weight:600;background:var(--soft)}
+.star{display:inline-block;background:var(--hl);color:var(--hlink);font:600 13px/1 Inter,sans-serif;padding:5px 8px;border-radius:4px;vertical-align:middle;white-space:nowrap}
+.ur{background:var(--note);color:var(--noteink);border-radius:10px;padding:12px 16px;margin:14px 0;max-width:76ch}.ur b:first-child{display:block;font-family:Outfit,sans-serif;font-size:14px;margin-bottom:2px}
+.eg{background:var(--soft);border-radius:10px;padding:12px 16px;margin:14px 0;max-width:76ch}.eg b:first-child{display:block;font-family:Outfit,sans-serif;font-size:14px;color:var(--blue);margin-bottom:2px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 32px;align-items:start}
+.term{font-weight:600;color:var(--blue)}
+mark{background:var(--hl);color:var(--hlink);padding:0 3px;border-radius:3px}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0}summary{cursor:pointer;font-weight:600;min-height:28px}
+button,select,input{font:16px Inter,sans-serif;color:var(--ink)}
+.btn{min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid var(--blue);background:var(--blue);color:var(--bg);font-weight:600;cursor:pointer}.btn.ghost{background:transparent;color:var(--blue)}.btn:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+svg text{font-family:Inter,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13.5px}th,td{padding:7px 5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-weight:600;font-size:13px;color:var(--mut)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{background:var(--field);color:#fff}
+.top h1{font-size:clamp(34px,5.4vw,54px);margin-bottom:.3em}
+.top p{color:#dfe7ff;font-size:17px}
+.top .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;align-items:center}
+.map{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.5fr) 28px minmax(0,1fr);align-items:center;gap:6px}
+.box{background:#fff;color:#15203a;border-radius:12px;padding:12px;text-align:center;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.box small{display:block;color:#4c5874;font-size:13px;line-height:1.3}
+.box b{font-family:Outfit,sans-serif;font-size:17px;display:block}
+.box.cpu{background:#ffe14d}
+.cpuin{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.cpuin div{background:#fff;border-radius:8px;padding:7px 4px;font-size:13.5px;line-height:1.25}
+.arr{color:#ffe14d;font-size:26px;text-align:center;font-weight:700}
+.under{grid-column:3;display:grid;gap:8px;margin-top:4px}
+.under .arrv{text-align:center;color:#ffe14d;font-weight:700}
+.legend{font-size:14px;color:#dfe7ff;margin-top:14px}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-top:24px}
+.plan div{background:rgba(255,255,255,.1);border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.45}.plan b{display:block;font-family:Outfit,sans-serif;font-size:17px;color:#ffe14d}
+@media(max-width:860px){.top .grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.map{grid-template-columns:minmax(0,1fr)}.arr{transform:rotate(90deg);height:24px}.under{grid-column:1}}
+</style>
+<header class="band top">
+ <div class="wrap">
+  <div class="grid">
+   <div>
+    <h1>AICT exam guide, from zero</h1>
+    <p>Everything on your three topic lists, explained like you have never touched a computer course before. Every term is explained, every idea has a real-life example, and the hard bits have a <b>Roman Urdu</b> note.</p>
+    <p><span class="star">★ Most important</span> marks topics from the teacher's "Important Topics" list. Do those first.</p>
+   </div>
+   <div>
+    <div class="map" aria-label="Diagram of a computer system">
+     <div class="box"><b>Input</b><small>keyboard, mouse, scanner<br>Ch 9</small></div>
+     <div class="arr">→</div>
+     <div class="box cpu"><b>CPU, the brain</b><small>Ch 2 and Ch 7</small>
+      <div class="cpuin"><div><b style="font-size:14px">CU</b>the manager</div><div><b style="font-size:14px">ALU</b>the calculator</div></div>
+     </div>
+     <div class="arr">→</div>
+     <div class="box"><b>Output</b><small>monitor, printer<br>Ch 9</small></div>
+     <div class="under">
+      <div class="arrv">↕</div>
+      <div class="box"><b>Main memory (RAM)</b><small>the work table, temporary. Ch 7</small></div>
+      <div class="arrv">↕</div>
+      <div class="box"><b>Storage</b><small>tape, hard disk, CD, USB. Ch 8</small></div>
+     </div>
+    </div>
+    <p class="legend">The whole syllabus in one picture. Software and the operating system (Ch 10, 14) run this machine. Networks join many such machines together.</p>
+   </div>
+  </div>
+  <div class="plan">
+   <div><b>Tonight, part 1 (2 hrs)</b>★ Conversions, ★ networks, ★ transmission modes, ★ topologies, ★ slide 213</div>
+   <div><b>Part 2 (1.5 hrs)</b>★ SDLC, operating system, software types, CPU (ALU, CU), CISC vs RISC</div>
+   <div><b>Part 3 (1 hr)</b>Ch 1, Ch 2, storage devices, input and output devices</div>
+   <div><b>Last 45 min</b>Practice MCQs and short questions at the bottom. Re-do 5 conversions.</div>
+  </div>
+ </div>
+</header>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .in{display:flex;gap:4px;overflow-x:auto;padding:6px max(5vw,16px);scrollbar-width:thin}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14.5px;padding:10px 12px;border-radius:8px;white-space:nowrap}
+.nav a:hover,.nav a:focus-visible{background:var(--soft)}
+.nav a.k{font-weight:600}.nav a.k::after{content:" ★";color:#c99a00}
+@media(max-width:900px){.nav{position:static}}
+</style>
+<nav class="nav"><div class="in">
+ <a href="#basics">1. Computer basics</a><a href="#organization">2. Organization</a><a class="k" href="#conversions">3. Conversions</a><a href="#processor">4. CPU and memory</a><a href="#storage">5. Storage</a><a href="#io">6. Input and output</a><a href="#software">7. Software</a><a href="#os">8. Operating system</a><a class="k" href="#sdlc">9. SDLC</a><a class="k" href="#networks">10. Networks</a><a class="k" href="#slide213">11. Slide 213</a><a href="#practice">12. Practice</a>
+</div></nav>
+
+<section class="band" id="basics"><div class="wrap">
+ <h2>1. What a computer is, and how it developed</h2>
+ <div class="cols">
+  <div>
+   <p>The word <span class="term">computer</span> comes from "compute", which means to calculate. A computer is an <b>electronic device that can do arithmetic very fast</b>. It is also called a <span class="term">data processor</span> because it can store, process and retrieve data whenever we want.</p>
+   <h4>Data vs information</h4>
+   <p><span class="term">Data</span> is raw material, the input. <span class="term">Information</span> is processed data, the useful output. Turning data into information is called <span class="term">data processing</span>: capture data → manipulate data → output results.</p>
+   <div class="eg"><b>Real-life example</b>Your marks in 5 subjects (45, 60, 72, 38, 80) are <i>data</i>. Your result card saying "Total 295, Percentage 59%, Pass" is <i>information</i>.</div>
+   <div class="ur"><b>Asaan zabaan mein</b>Data kachha maal hai, jaise sabzi. Information pakka hua khana hai. Computer woh chef hai jo data ko information mein badalta hai.</div>
+  </div>
+  <div>
+   <h4>8 characteristics of a computer</h4>
+   <ol>
+    <li><b>Automatic</b>: once given a job, it works without a human pushing it at every step.</li>
+    <li><b>Speed</b>: measured in microseconds (10⁻⁶ s), nanoseconds (10⁻⁹ s) and picoseconds (10⁻¹² s).</li>
+    <li><b>Accuracy</b>: very high. Errors come from wrong input or bad programs. This is called <span class="term">GIGO</span>, Garbage In, Garbage Out.</li>
+    <li><b>Diligence</b>: never tired or bored, works for hours without mistakes.</li>
+    <li><b>Versatility</b>: can do almost any task that can be broken into logical steps.</li>
+    <li><b>Power of remembering</b>: can store and recall any amount of information (thanks to secondary storage).</li>
+    <li><b>No I.Q.</b>: it only does what it is programmed to do; it cannot decide on its own.</li>
+    <li><b>No feelings</b>: no emotions; its "judgement" is just our instructions.</li>
+   </ol>
+   <div class="ur"><b>Yaad karne ka tareeqa</b>"A S A D V P N N": Automatic, Speed, Accuracy, Diligence, Versatility, Power of remembering, No IQ, No feelings.</div>
+  </div>
+ </div>
+
+ <h3>Development (evolution) of computers</h3>
+ <div class="cols">
+  <ul>
+   <li><b>1642</b>: Blaise Pascal made the first mechanical adding machine.</li>
+   <li><b>1671</b>: Leibniz made the first calculator that could multiply.</li>
+   <li><b>~1880</b>: keyboard machines appeared in the USA; Herman Hollerith introduced <b>punched cards</b> (used as input until the late 1970s).</li>
+   <li><b>1822 and 1842</b>: Charles Babbage designed the Difference Engine and the Analytical Engine. He is called the <mark>father of modern digital computers</mark>.</li>
+  </ul>
+  <div>
+   <p>Famous early computers: Mark I (1937–44), Atanasoff-Berry Computer (1939–42), ENIAC (1943–46), EDVAC (1946–52), EDSAC (1947–49), Manchester Mark I (1948), UNIVAC I (1951).</p>
+   <p>A <span class="term">generation</span> means one big step in computer technology. There are <b>five generations</b> so far.</p>
+  </div>
+ </div>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Generation</th><th>Key hardware</th><th>Key software</th><th>What it was like</th><th>Example systems</th></tr></thead>
+  <tbody>
+   <tr><td><b>1st</b> (1942–1955)</td><td>Vacuum tubes, punched cards</td><td>Machine and assembly language, stored program concept</td><td>Huge, unreliable, costly, hard to use</td><td>ENIAC, EDVAC, EDSAC, UNIVAC I</td></tr>
+   <tr><td><b>2nd</b> (1955–1964)</td><td>Transistors, magnetic core memory, magnetic tapes and disks</td><td>Batch operating system, high-level languages</td><td>Faster, smaller, more reliable, still costly</td><td>Honeywell 400, IBM 7030, CDC 1604</td></tr>
+   <tr><td><b>3rd</b> (1964–1975)</td><td>ICs (integrated circuits) with SSI and MSI</td><td>Time-sharing OS, standard high-level languages</td><td>Cheaper, easier to use and upgrade</td><td>IBM 360/370, PDP-8, PDP-11</td></tr>
+   <tr><td><b>4th</b> (1975–1989)</td><td>VLSI chips, microprocessors, personal computers</td><td>GUI operating systems, UNIX, C language</td><td>Small, affordable PCs, networks spread</td><td>IBM PC, Apple II, CRAY-1</td></tr>
+   <tr><td><b>5th</b> (1989–present)</td><td>ULSI chips, notebooks, optical disks, Internet</td><td>Java, World Wide Web, multimedia</td><td>Portable, powerful, cheap</td><td>IBM notebooks, Pentium PCs, PARAM 10000</td></tr>
+  </tbody></table></div>
+ <div class="ur"><b>Asaan zabaan mein</b>Har generation mein computer chhota, tez aur sasta hota gaya: Vacuum tube → Transistor → IC → Microprocessor (VLSI) → ULSI. Yahi "development of a computer system" ka khulasa hai.</div>
+</div></section>
+
+<section class="band" id="organization" style="background:var(--soft)"><div class="wrap">
+ <h2>2. Basic computer organization</h2>
+ <div class="cols">
+  <div>
+   <h4>The 5 basic operations every computer does</h4>
+   <ol>
+    <li><b>Inputting</b>: entering data and instructions.</li>
+    <li><b>Storing</b>: saving data and instructions so they are ready when needed.</li>
+    <li><b>Processing</b>: doing arithmetic (+ − × ÷) or logical work (comparing: equal to, greater than, less than).</li>
+    <li><b>Outputting</b>: giving results, like a printed report or a screen display.</li>
+    <li><b>Controlling</b>: directing the order and manner in which all the above happen.</li>
+   </ol>
+   <div class="eg" style="background:var(--bg)"><b>Real-life example: an ATM</b>You type your PIN and amount (input). The bank's records are kept (storing). The machine checks your balance is enough (processing: a comparison). Cash and a slip come out (output). The control unit makes sure these happen in the right order (controlling).</div>
+  </div>
+  <div>
+   <h4>The units that do these jobs</h4>
+   <ul>
+    <li><span class="term">Input unit</span>: accepts data from outside, converts it into a form the computer understands, and passes it on.</li>
+    <li><span class="term">Output unit</span>: takes the computer's coded results, converts them into human-readable form, and gives them to the outside world.</li>
+    <li><span class="term">Storage unit</span>: holds the data and instructions, intermediate results, and final results.</li>
+    <li><span class="term">ALU (Arithmetic Logic Unit)</span>: where instructions are actually <b>executed</b>; it does calculations and comparisons.</li>
+    <li><span class="term">CU (Control Unit)</span>: <b>manages and coordinates</b> all other parts.</li>
+    <li><span class="term">CPU = ALU + CU</span>. It is the <b>brain</b> of the computer.</li>
+   </ul>
+   <div class="ur" style="background:var(--bg)"><b>Restaurant wali misaal</b>Waiter order leta hai (input). Chef khana banata hai (ALU). Manager batata hai kaun kab kya karega (CU). Fridge mein saman rakha hai (storage). Khana table par aata hai (output).</div>
+  </div>
+ </div>
+ <h3>Two types of storage</h3>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Point</th><th>Primary storage (main memory, RAM)</th><th>Secondary storage (hard disk, USB, CD)</th></tr></thead>
+  <tbody>
+   <tr><td>Holds</td><td>Programs and data that are running right now</td><td>Programs and data saved for later</td></tr>
+   <tr><td>Speed</td><td>Fast</td><td>Slower</td></tr>
+   <tr><td>Capacity</td><td>Small</td><td>Large</td></tr>
+   <tr><td>Cost</td><td>Expensive</td><td>Much cheaper</td></tr>
+   <tr><td>Power off?</td><td><b>Volatile</b>: data is lost</td><td><b>Non-volatile</b>: data stays</td></tr>
+  </tbody></table></div>
+ <div class="eg" style="background:var(--bg)"><b>Real-life example</b>Primary storage is your study table: small, everything is within reach, but it gets cleared at night. Secondary storage is your bookshelf: big, slower to reach, but books stay there.</div>
+ <h4>The system concept</h4>
+ <p>A <span class="term">system</span> has (1) more than one element, (2) all elements logically related, and (3) all elements controlled to reach one goal. A computer is a system because its input, output, storage and CPU work together to run a program. A cricket team is also a system: many players, related roles, one captain, one goal.</p>
+</div></section>
+
+<style>
+.conv{background:var(--field);color:#fff;border-radius:16px;padding:20px;margin:22px 0}
+.conv h3{margin-top:0;color:#fff}
+.conv .row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.conv label{display:grid;gap:4px;font-size:14px;color:#dfe7ff}
+.conv input,.conv select{min-height:44px;border-radius:10px;border:1px solid #9fb4ff;background:#fff;color:#15203a;padding:8px 12px}
+.conv input{width:12em}
+.conv .btn{background:#ffe14d;color:#2a2300;border-color:#ffe14d}
+.steps{background:#fff;color:#15203a;border-radius:12px;padding:14px 16px;margin-top:14px;font-size:15.5px;overflow-x:auto}
+.steps .ans{font-family:Outfit,sans-serif;font-size:clamp(24px,4vw,34px);font-weight:700;color:#1d47c9;overflow-wrap:anywhere}
+.steps table{font-size:15px;width:auto;min-width:240px}.steps td,.steps th{padding:4px 14px;border-color:#d5ddef}.steps th{background:#eef3ff}
+.steps .err{color:#b3261e;font-weight:600}
+.sum{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;background:var(--soft);border-radius:8px;padding:10px 14px;overflow-x:auto;white-space:pre;line-height:1.55;margin:10px 0}
+.ref{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+.ref table{font-variant-numeric:tabular-nums}
+.ref td,.ref th{text-align:center;padding:5px 8px}
+</style>
+<section class="band" id="conversions"><div class="wrap">
+ <h2>3. Number systems and conversions <span class="star">★ Most important</span></h2>
+ <div class="cols">
+  <div>
+   <p>We count with 10 digits (0–9) because we have 10 fingers. A computer is made of switches that are only <b>off (0)</b> or <b>on (1)</b>, so it counts with only 2 digits. That is why we need to convert between number systems.</p>
+   <p>A <span class="term">positional number system</span> uses a few digits whose value depends on their <b>position</b>. The value of each digit depends on: (1) the digit itself, (2) its position, (3) the <span class="term">base</span>. Base = how many digits the system has. The biggest digit is always <b>base − 1</b>.</p>
+   <p>A <span class="term">non-positional</span> system (like I, II, III) just adds symbols; arithmetic with it is difficult.</p>
+   <div class="eg"><b>Real-life example</b>In 555 rupees, each 5 means something different: 500 + 50 + 5. The same digit gets a different value just by its position. That is a positional system.</div>
+  </div>
+  <div class="scroll"><table>
+   <thead><tr><th>System</th><th>Base</th><th>Digits used</th><th>Written as</th></tr></thead>
+   <tbody>
+    <tr><td>Binary</td><td>2</td><td>0, 1</td><td>1011₂</td></tr>
+    <tr><td>Octal</td><td>8</td><td>0 to 7</td><td>475₈</td></tr>
+    <tr><td>Decimal</td><td>10</td><td>0 to 9</td><td>259₁₀</td></tr>
+    <tr><td>Hexadecimal</td><td>16</td><td>0–9, A=10, B=11, C=12, D=13, E=14, F=15</td><td>1AF₁₆</td></tr>
+   </tbody></table>
+   <p style="font-size:15px">A <span class="term">bit</span> = binary digit (a single 0 or 1). A number with n bits is an n-bit number. The small number after a value (₂, ₈, ₁₆) tells you its base. Always write it in the exam.</p>
+   <div class="ur"><b>Asaan zabaan mein</b>Base matlab kitne digits hain. Binary mein sirf 0 aur 1, octal mein 0 se 7, hexa mein 0 se 9 aur phir A se F.</div>
+  </div>
+ </div>
+
+ <h3>Method 1: any base → decimal (multiply and add)</h3>
+ <p>Write the position numbers from the right starting at 0. Multiply each digit by <b>base<sup>position</sup></b>, then add everything.</p>
+ <div class="sum">10101₂ = 1×2⁴ + 0×2³ + 1×2² + 0×2¹ + 1×2⁰
+       = 16 + 0 + 4 + 0 + 1 = <b>21₁₀</b>
+
+4706₈ = 4×8³ + 7×8² + 0×8¹ + 6×8⁰
+      = 2048 + 448 + 0 + 6 = <b>2502₁₀</b>
+
+1AF₁₆ = 1×16² + A(10)×16¹ + F(15)×16⁰
+      = 256 + 160 + 15 = <b>431₁₀</b></div>
+ <div class="ur"><b>Yaad rakhein</b>Daayen (right) se position 0 shuru hoti hai. Har digit ko base ki power se zarb do, phir sab jama kar do.</div>
+
+ <h3>Method 2: decimal → any base (divide and keep remainders)</h3>
+ <p>Keep dividing by the new base. Write the remainder each time. Stop when the quotient is 0. Read the remainders <b>from bottom to top</b>. The last remainder is the most significant digit (MSD).</p>
+ <div class="cols">
+  <div class="sum">952₁₀ = ?₈
+8 | 952   remainder
+8 | 119   → 0
+8 |  14   → 7
+8 |   1   → 6
+      0   → 1   ↑ read upward
+Answer: <b>1670₈</b></div>
+  <div class="sum">25₁₀ = ?₂
+2 | 25   remainder
+2 | 12   → 1
+2 |  6   → 0
+2 |  3   → 0
+2 |  1   → 1
+     0   → 1   ↑ read upward
+Answer: <b>11001₂</b></div>
+ </div>
+
+ <h3>Method 3: some base → another base (not decimal)</h3>
+ <p>Go through decimal: first convert to decimal (Method 1), then from decimal to the new base (Method 2).</p>
+ <div class="sum">545₆ = ?₄
+Step 1: 545₆ = 5×6² + 4×6¹ + 5×6⁰ = 180 + 24 + 5 = 209₁₀
+Step 2: 209 ÷ 4 → remainders 1, 0, 1, 3 (read upward) = 3101₄
+Answer: <b>545₆ = 3101₄</b></div>
+
+ <h3>Shortcut methods (binary ↔ octal, binary ↔ hex)</h3>
+ <p>Because 8 = 2³, one octal digit = exactly <b>3 bits</b>. Because 16 = 2⁴, one hex digit = exactly <b>4 bits</b>. So you can convert in groups.</p>
+ <div class="ref">
+  <div class="scroll"><table><thead><tr><th>Octal</th><th>3 bits</th></tr></thead><tbody id="oct3"></tbody></table></div>
+  <div class="scroll"><table><thead><tr><th>Hex</th><th>4 bits</th><th>Hex</th><th>4 bits</th></tr></thead><tbody id="hex4"></tbody></table></div>
+ </div>
+ <div class="cols" style="margin-top:14px">
+  <div>
+   <h4>Binary → octal: group in 3s from the right</h4>
+   <div class="sum">1101010₂ → 001 | 101 | 010
+            =  1  |  5  |  2   → <b>152₈</b></div>
+   <h4>Octal → binary: each digit to 3 bits</h4>
+   <div class="sum">562₈ → 5=101, 6=110, 2=010 → <b>101110010₂</b></div>
+  </div>
+  <div>
+   <h4>Binary → hex: group in 4s from the right</h4>
+   <div class="sum">111101₂ → 0011 | 1101
+          =  3   |  D     → <b>3D₁₆</b></div>
+   <h4>Hex → binary: each digit to 4 bits</h4>
+   <div class="sum">2AB₁₆ → 2=0010, A=1010, B=1011
+      → <b>001010101011₂</b></div>
+  </div>
+ </div>
+ <div class="ur"><b>Shortcut ka raaz</b>Octal = 3 ka group, Hexa = 4 ka group. Hamesha <b>daayen (right) se</b> group banao, aur kam pad jaye to <b>baayen (left) taraf 0</b> laga do.</div>
+ <div class="eg"><b>Octal ↔ hex?</b>Go through binary: octal → binary (3 bits each) → regroup in 4s → hex. Example: 75₈ = 111 101 = 0011 1101 = 3D₁₆.</div>
+
+ <h3>Fractional numbers (numbers with a point)</h3>
+ <p>After the point, positions become −1, −2, −3… so you multiply by base⁻¹ (½), base⁻² (¼) and so on.</p>
+ <div class="sum">110.101₂ = 1×2² + 1×2¹ + 0×2⁰ + 1×2⁻¹ + 0×2⁻² + 1×2⁻³
+         = 4 + 2 + 0 + 0.5 + 0 + 0.125 = <b>6.625₁₀</b>
+
+127.54₈ = 1×8² + 2×8¹ + 7×8⁰ + 5×8⁻¹ + 4×8⁻²
+        = 64 + 16 + 7 + 0.625 + 0.0625 = <b>87.6875₁₀</b></div>
+ <p>To change a <b>decimal fraction to binary</b>, keep multiplying the fraction part by 2 and write down the whole number that appears each time (read top to bottom). Example 0.625: 0.625×2 = <b>1</b>.25, 0.25×2 = <b>0</b>.5, 0.5×2 = <b>1</b>.0 → 0.101₂. (This method is not in the slides, but it can come up.)</p>
+
+ <div class="conv" id="converter">
+  <h3>Try it: step-by-step converter</h3>
+  <p style="color:#dfe7ff;margin-top:0">Type any whole number, pick the bases, and it shows the working exactly the way you should write it in the exam.</p>
+  <div class="row">
+   <label for="cvn">Number<input id="cvn" value="952" autocomplete="off" spellcheck="false"></label>
+   <label for="cvf">From base<select id="cvf"><option value="2">Binary (2)</option><option value="8">Octal (8)</option><option value="10" selected>Decimal (10)</option><option value="16">Hex (16)</option></select></label>
+   <label for="cvt">To base<select id="cvt"><option value="2">Binary (2)</option><option value="8" selected>Octal (8)</option><option value="10">Decimal (10)</option><option value="16">Hex (16)</option></select></label>
+   <button class="btn" id="cvgo" type="button">Show steps</button>
+  </div>
+  <div class="steps" id="cvout" aria-live="polite"></div>
+ </div>
+
+ <h4>Practice set (cover the answer, then check)</h4>
+ <div class="cols" id="cvpractice"></div>
+</div></section>
+
+<style>
+.arch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 80px;gap:10px;margin:16px 0}
+.arch .mem{grid-column:1/3;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.arch .p{border-radius:10px;padding:10px;text-align:center;font-size:14.5px;line-height:1.3;background:var(--soft);border:1px solid var(--line)}
+.arch .p b{display:block;font-family:Outfit,sans-serif;font-size:16px}
+.arch .cu,.arch .alu{background:var(--bg);border:2px solid var(--blue);border-radius:12px;padding:10px;display:grid;gap:6px;align-content:start}
+.arch .ttl{font-family:Outfit,sans-serif;font-weight:700;color:var(--blue);text-align:center}
+.arch .io{grid-column:3;grid-row:1/4;writing-mode:vertical-rl;text-align:center;display:grid;place-items:center;font-family:Outfit,sans-serif;font-weight:600;background:var(--soft);border-radius:10px;border:1px solid var(--line)}
+.arch .cap{grid-column:1/3;text-align:center;font-family:Outfit,sans-serif;font-weight:700;background:var(--hl);color:var(--hlink);border-radius:8px;padding:6px}
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin:12px 0}
+.vs>div{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.vs h4{margin-top:0;color:var(--blue)}
+.hier{display:grid;gap:6px;margin:14px 0;max-width:760px}
+.hier div{margin:0 auto;border-radius:8px;padding:8px 12px;text-align:center;font-size:14.5px;line-height:1.3;color:#15203a}
+.hier .side{display:flex;justify-content:space-between;font-size:13.5px;color:var(--mut);gap:12px}
+@media(max-width:600px){.arch{grid-template-columns:minmax(0,1fr)}.arch .mem{grid-column:1;grid-template-columns:minmax(0,1fr)}.arch .io{grid-column:1;grid-row:auto;writing-mode:horizontal-tb;padding:8px}.arch .cap{grid-column:1}}
+</style>
+<section class="band" id="processor"><div class="wrap">
+ <h2>4. Processor (CPU) and memory: the basic architecture</h2>
+ <div class="cols">
+  <div>
+   <p>This is the inside of the "brain" box from the top picture. The <span class="term">CPU</span> (Central Processing Unit) does all major calculations and comparisons, and controls every other unit. No other single part decides a computer's performance as much as the CPU.</p>
+   <h4>CU (Control Unit)</h4>
+   <p>The <b>central nervous system</b> of the computer. It picks up program instructions one by one, understands (interprets) them using a <b>decoder</b>, and coordinates their execution. It does not calculate itself.</p>
+   <h4>ALU (Arithmetic Logic Unit)</h4>
+   <p>Where instructions are <b>actually executed</b>. It has the circuits for all arithmetic (+ − × ÷) and logic (compare, AND, OR) operations.</p>
+   <div class="eg"><b>Real-life example: a cricket match</b>The captain (CU) decides who bowls and where fielders stand. The players (ALU) actually bowl and bat. The scoreboard (registers) holds the current score for a short time.</div>
+  </div>
+  <div>
+   <div class="arch" aria-label="Basic processor and memory architecture">
+    <div class="mem"><div class="p"><b>ROM / PROM / Flash</b>permanent</div><div class="p"><b>Main memory (RAM)</b>working memory</div><div class="p"><b>Cache memory</b>super-fast helper</div></div>
+    <div class="cu"><div class="ttl">Control Unit</div><div class="p">Decoder</div><div class="p">Program control register</div><div class="p">Instruction register</div><div class="p">Memory address register</div><div class="p">Memory buffer register</div><div class="p">I/O register</div></div>
+    <div class="alu"><div class="ttl">Arithmetic Logic Unit</div><div class="p">Accumulator register</div><div class="p">General-purpose registers</div><div class="p">Calculation and comparison circuits</div></div>
+    <div class="io">I/O devices</div>
+    <div class="cap">Central Processing Unit = CU + ALU</div>
+   </div>
+   <div class="ur"><b>Asaan zabaan mein</b>CU manager hai jo hukum deta hai, ALU worker hai jo kaam karta hai. Dono mil kar CPU bante hain. Registers CPU ke andar chhoti-chhoti tez jebein (pockets) hain.</div>
+  </div>
+ </div>
+
+ <h3>Registers</h3>
+ <p><span class="term">Registers</span> are tiny, very fast memory units <b>inside the CPU</b> (not in main memory) that hold information for a moment while an instruction is being carried out. A register's length is its <span class="term">word size</span>. A 32-bit register can process data twice as large as a 16-bit one.</p>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Register</th><th>What it holds</th></tr></thead>
+  <tbody>
+   <tr><td>Memory Address Register (MAR)</td><td>Address of the memory location being used</td></tr>
+   <tr><td>Memory Buffer Register (MBR)</td><td>Contents of the memory word being read or written</td></tr>
+   <tr><td>Program Control register (PC)</td><td>Address of the <b>next</b> instruction to run</td></tr>
+   <tr><td>Accumulator (A)</td><td>Data being worked on, intermediate and final results</td></tr>
+   <tr><td>Instruction register (I)</td><td>The instruction currently being executed</td></tr>
+   <tr><td>Input/Output register (I/O)</td><td>Used to communicate with I/O devices</td></tr>
+  </tbody></table></div>
+ <div class="cols">
+  <div>
+   <h4>Instruction set</h4>
+   <p>The fixed list of basic commands a CPU can do (add, subtract, compare…). Most CPUs have 200 or more. Different makers have different sets. A new CPU that can run all of its older brother's instructions is <span class="term">backward compatible</span>.</p>
+  </div>
+  <div>
+   <h4>Processor speed</h4>
+   <p>A built-in clock sends millions of pulses (<span class="term">clock cycles</span>) every second. Each basic operation takes one cycle. <b>Shorter cycle = faster processor.</b> Speed is measured in <b>MHz</b> (10⁶ cycles/sec) or <b>GHz</b> (10⁹ cycles/sec). A 3 GHz laptop does about 3 billion cycles per second.</p>
+  </div>
+ </div>
+
+ <h3>CISC vs RISC processors</h3>
+ <div class="vs">
+  <div><h4>CISC: Complex Instruction Set Computer</h4><ul><li>Large instruction set (many commands)</li><li>Variable-length instructions</li><li>Many addressing modes</li><li>Complex and expensive to make</li><li>Mostly used in <b>personal computers</b> (e.g. Intel and AMD x86 desktop chips)</li></ul></div>
+  <div><h4>RISC: Reduced Instruction Set Computer</h4><ul><li>Small instruction set (few, simple commands)</li><li>Fixed-length instructions</li><li>Fewer trips to memory to fetch data</li><li>Simpler, faster per instruction</li><li>Mostly used in <b>workstations</b> (and today in mobile phones, e.g. ARM chips)</li></ul></div>
+ </div>
+ <div class="ur"><b>Misaal</b>CISC ek bada Swiss army knife hai: bohat saare complicated auzaar. RISC chand saade auzaar hain jo bohat tezi se chalte hain. Bada kaam RISC chhote chhote steps jod kar karta hai.</div>
+ <p>Two more types in the slides: <span class="term">EPIC</span> (Explicitly Parallel Instruction Computing), where the compiler tells the processor which operations can run in parallel (high-end servers), and <span class="term">multi-core processors</span>, one chip with several cooler, energy-efficient cores working in parallel.</p>
+
+ <h3>Memory</h3>
+ <div class="cols">
+  <div>
+   <p><span class="term">Main memory</span> (also called primary storage or just memory) is the temporary storage on chips on the motherboard. It holds a program and its data <b>while the CPU is running it</b>. It has <b>random access</b> (any location can be reached directly) and is <b>volatile</b>.</p>
+   <p>Memory is a long row of numbered boxes called <span class="term">words</span>; each box number is its <span class="term">address</span>. Reading a box does not change it; writing to a box erases what was there.</p>
+   <h4>Memory capacity units</h4>
+   <ul><li>1 byte = 8 bits</li><li>1 KB (kilobyte) = 1024 (2¹⁰) bytes</li><li>1 MB (megabyte) = 1024 KB = 2²⁰ bytes</li><li>1 GB (gigabyte) = 1024 MB = 2³⁰ bytes</li></ul>
+  </div>
+  <div>
+   <h4>RAM: Random Access Memory</h4>
+   <p>Primary storage is often called RAM. It is <b>volatile</b>. You can add more RAM chips (SIMMs, single in-line memory modules) on the motherboard.</p>
+   <h4>ROM: Read Only Memory</h4>
+   <p><b>Non-volatile</b>. Data can only be read, not changed. Used for programs that never change, like the <b>boot program</b> that starts the computer.</p>
+   <ul>
+    <li><b>Manufacturer-programmed ROM</b>: data burnt in at the factory.</li>
+    <li><b>PROM</b> (programmable ROM): user can write it once.</li>
+    <li><b>EPROM</b> (erasable PROM): can be erased and re-written.
+     <ul><li><b>UVEPROM</b>: erased with ultra-violet light.</li><li><b>EEPROM / Flash memory</b>: erased with electric pulses (your USB drive uses flash).</li></ul></li>
+   </ul>
+   <h4>Cache memory</h4>
+   <p>Pronounced "cash". A tiny, extremely fast memory <b>between the CPU and main memory</b>. It keeps the most-used data close to the CPU so the CPU does not wait for slower RAM.</p>
+  </div>
+ </div>
+ <div class="ur"><b>RAM vs ROM, ek line mein</b>RAM = kaghaz par pencil se likha, bijli gayi to mit gaya. ROM = kitaab mein chhapa hua, sirf parh sakte ho, hamesha rehta hai. Cache = jeb mein rakhi zaroori cheez.</div>
+</div></section>
+
+<section class="band" id="storage" style="background:var(--soft)"><div class="wrap">
+ <h2>5. Secondary storage devices</h2>
+ <div class="cols">
+  <div>
+   <p>Primary storage is small, costly and forgets everything when power goes. <span class="term">Secondary storage</span> (also called <b>auxiliary memory</b>) fixes this: huge capacity, low cost per bit, keeps data permanently, but is slower.</p>
+   <h4>Two ways to reach data</h4>
+   <p><span class="term">Sequential access</span>: you must pass through everything before the item you want, like a cassette tape where you fast-forward to song 7. Example: <b>magnetic tape</b>.</p>
+   <p><span class="term">Direct (random) access</span>: you can jump straight to any item, like choosing track 7 on a CD. Examples: <b>magnetic disks, optical disks</b>. Used in online ticket booking and online banking.</p>
+  </div>
+  <div class="eg" style="background:var(--bg)"><b>The family tree of storage</b>
+   Secondary storage →<br>
+   • Sequential access: <b>Magnetic tape</b><br>
+   • Direct access:<br>
+   &nbsp;&nbsp;– <b>Magnetic disks</b>: floppy disk; hard disks (zip disk, disk pack, Winchester disk)<br>
+   &nbsp;&nbsp;– <b>Optical disks</b>: CD-ROM, WORM (CD-R), CD-RW, DVD<br>
+   &nbsp;&nbsp;– <b>Memory storage devices</b>: flash drive (pen drive), memory card</div>
+ </div>
+
+ <h3>Magnetic tape</h3>
+ <div class="cols">
+  <div>
+   <p>A plastic ribbon (½ inch or ¼ inch wide, 50 to 2400 feet long) coated with magnetic material like iron oxide. Data is stored as tiny magnetized (1) and non-magnetized (0) spots. Kept in reels, cartridges or cassettes. It is <b>sequential access</b>.</p>
+   <p><b>Capacity</b> = data recording density (bytes per inch, bpi) × length of tape.</p>
+   <p><b>Types</b>: ½-inch tape reel, ½-inch tape cartridge, ¼-inch streamer tape, 4-mm digital audio tape (DAT).</p>
+  </div>
+  <div>
+   <p><b>Advantages</b>: virtually unlimited capacity (just use more tapes), very low cost per bit, can be erased and reused, compact, light, portable.</p>
+   <p><b>Limitations</b>: not good for random access, needs dust-free and temperature/humidity-controlled storage, ribbon can twist (warp) and lose data, must be labelled so it is not erased by mistake.</p>
+   <p><b>Uses</b>: backups, archiving old data, moving data between unconnected computers, software distribution.</p>
+  </div>
+ </div>
+ <div class="ur"><b>Misaal</b>Purani audio cassette yaad karein. Gaana number 7 sunne ke liye pehle 1 se 6 tak forward karna padta tha. Yahi sequential access hai.</div>
+
+ <h3>Magnetic disk</h3>
+ <div class="cols">
+  <div>
+   <p>A thin round plate (platter) of metal or plastic, coated with magnetic material on both sides. It is <b>direct access</b>.</p>
+   <ul>
+    <li><span class="term">Track</span>: invisible circles on the surface, numbered from 0 at the outer edge inward.</li>
+    <li><span class="term">Sector</span>: each track is cut into sectors, usually 512 bytes each. The drive reads/writes a whole sector at once.</li>
+    <li><span class="term">Cylinder</span>: the same track on all surfaces of a stack of platters.</li>
+    <li><span class="term">Disk address</span> = sector number + track number + surface number (CHS: cylinder-head-sector).</li>
+   </ul>
+   <p><b>Capacity</b> = surfaces × tracks per surface × sectors per track × bytes per sector.</p>
+   <p><b>Access time</b> = seek time (moving the head to the right track) + latency (spinning the right sector under the head) + transfer time (tiny, usually ignored).</p>
+  </div>
+  <div>
+   <svg viewBox="0 0 300 220" width="100%" style="max-width:360px;display:block;margin:auto" role="img" aria-label="Disk with tracks and a sector">
+    <circle cx="110" cy="110" r="100" fill="none" stroke="var(--blue)" stroke-width="2"/>
+    <circle cx="110" cy="110" r="78" fill="none" stroke="var(--blue)" stroke-width="1.5"/>
+    <circle cx="110" cy="110" r="56" fill="none" stroke="var(--blue)" stroke-width="1.5"/>
+    <circle cx="110" cy="110" r="34" fill="none" stroke="var(--blue)" stroke-width="1.5"/>
+    <circle cx="110" cy="110" r="8" fill="var(--blue)"/>
+    <path d="M110 110 L210 110 A100 100 0 0 0 180.7 39.3 Z" fill="var(--hl)" opacity=".75"/>
+    <line x1="220" y1="60" x2="190" y2="70" stroke="var(--ink)"/><text x="224" y="60" font-size="14" fill="var(--ink)">a sector</text>
+    <line x1="220" y1="150" x2="200" y2="150" stroke="var(--ink)"/><text x="224" y="154" font-size="14" fill="var(--ink)">track 0</text>
+    <line x1="220" y1="185" x2="150" y2="155" stroke="var(--ink)"/><text x="224" y="189" font-size="14" fill="var(--ink)">inner track</text>
+   </svg>
+   <p><b>Types</b>: <b>floppy disk</b> (flexible plastic, in a square jacket); <b>hard disks</b> (rigid metal, 1 to 14 inch) packaged as <b>zip/Bernoulli disk</b> (one platter in a cartridge), <b>disk pack</b> (several removable platters on one shaft) and <b>Winchester disk</b> (platters sealed with the drive; the hard disk inside your laptop).</p>
+  </div>
+ </div>
+ <p><b>Advantages</b>: direct access, can be shared by many users, good for both online and offline storage, low cost per bit, reusable, faster data transfer than tape, less damaged by careless handling than tape. <b>Limitations</b>: less efficient than tape for purely sequential jobs, harder to secure shared data, a Winchester disk crash can lose everything (so keep backups), disk packs and Winchester disks are not easily portable, still costlier than tape.</p>
+
+ <h3>Optical disk</h3>
+ <div class="cols">
+  <div>
+   <p>A round disk with a shiny reflective coating. A <b>laser beam</b> reads and writes data. It has <b>one long spiral track</b> (from outer edge to centre), cut into equal sectors. A <span class="term">pit</span> scatters the laser (0); a flat <span class="term">land</span> reflects it (1).</p>
+   <p>The disk spins at varying speed, called <b>CLV</b> (constant linear velocity), so access is slower than a hard disk (100–300 ms vs 10–30 ms).</p>
+   <ul>
+    <li><b>CD-ROM</b>: 12 cm, about 650 MB, pre-recorded by the maker (called <i>mastering</i>); you cannot change it. Used for software, encyclopedias, games.</li>
+    <li><b>WORM / CD-R</b>: Write Once Read Many. You burn it once (can add more sessions), then only read. Banks use it for permanent records.</li>
+    <li><b>CD-RW</b>: can be erased and written again.</li>
+    <li><b>DVD</b>: looks like a CD but holds 4.7 GB or 8.5 GB; made for movies.</li>
+   </ul>
+  </div>
+  <div>
+   <p><b>Advantages</b>: very low cost per bit, great for long sequential data like music, no head touching the disk so very reliable, data life over 30 years, cannot be erased by accident, light and portable.</p>
+   <p><b>Limitations</b>: mostly read-only (cannot reuse), slower than magnetic disks, needs a complicated drive.</p>
+   <h4>Memory storage devices</h4>
+   <p><b>Flash drive (pen drive / USB)</b>: pen-sized, uses flash memory, plug-and-play in a USB port. <b>Memory card (SD/MMC)</b>: same idea in card shape, used in cameras and phones.</p>
+   <p><b>Mass storage</b> (trillions of bytes): disk array (<b>RAID</b>), automated tape library, CD-ROM jukebox.</p>
+  </div>
+ </div>
+ <h3>Storage hierarchy</h3>
+ <div class="hier">
+  <div class="side"><span>↑ smaller, faster, costlier</span><span>bigger, slower, cheaper ↓</span></div>
+  <div style="width:30%;background:#ffe14d">Cache</div>
+  <div style="width:45%;background:#ffeb85">Main memory (RAM)</div>
+  <div style="width:62%;background:#cddcff">Online: hard disk</div>
+  <div style="width:80%;background:#dfe8ff">Offline: tape, floppy, zip, CD</div>
+  <div style="width:100%;background:#eef3ff">Mass storage: tape library, CD jukebox</div>
+ </div>
+</div></section>
+
+<style>
+.layers{display:grid;gap:6px;max-width:520px;margin:10px auto}
+.layers div{border-radius:10px;padding:10px 14px;text-align:center;line-height:1.3}
+.layers b{display:block;font-family:Outfit,sans-serif;font-size:17px}
+.layers small{font-size:13.5px}
+.fn{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:12px 0}
+.fn div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg)}
+.fn b{display:block;font-family:Outfit,sans-serif;font-size:17px;color:var(--blue)}
+</style>
+<section class="band" id="io"><div class="wrap">
+ <h2>6. Input and output devices</h2>
+ <p>I/O devices connect the computer to the outside world. They are also called <span class="term">peripheral devices</span> because they surround the CPU and memory. <b>Input devices</b> bring data in; <b>output devices</b> give results out in a form humans understand.</p>
+ <div class="cols">
+  <div>
+   <h3 style="margin-top:.4em">Input devices</h3>
+   <ul>
+    <li><b>Keyboard</b>: the 101-key QWERTY keyboard is most common.</li>
+    <li><b>Point-and-draw devices</b>: mouse (PCs), trackball (laptops), joystick (video games, flight simulators, robots), electronic pen / stylus, <b>touch screen</b> (easiest of all; used in ATMs and information kiosks, and your phone).</li>
+    <li><b>Data scanning devices</b> read straight from paper:
+     <ul>
+      <li><b>Image scanner</b>: turns paper into a picture (flat-bed or hand-held).</li>
+      <li><b>OCR</b> (Optical Character Recognition): scanner + software that turns scanned letters into editable text.</li>
+      <li><b>OMR</b> (Optical Mark Reader): reads pencil marks, used for MCQ answer sheets (like entry tests).</li>
+      <li><b>Bar-code reader</b>: reads the striped codes on products at a supermarket; UPC is the common code.</li>
+      <li><b>MICR</b> (Magnetic Ink Character Recognition): reads the special magnetic numbers printed at the bottom of bank cheques.</li>
+     </ul></li>
+    <li><b>Digitizer</b>: turns drawings and maps into digital form (used in CAD and GIS).</li>
+    <li><b>Electronic card reader</b>: reads ATM and credit cards.</li>
+    <li><b>Speech recognition</b>: you speak, it types (single-word or continuous speech).</li>
+    <li><b>Vision input</b>: a camera lets the computer "see" objects (factories).</li>
+   </ul>
+  </div>
+  <div>
+   <h3 style="margin-top:.4em">Output devices</h3>
+   <p><span class="term">Soft copy</span>: temporary output you cannot touch, e.g. a screen display or spoken voice. <span class="term">Hard copy</span>: permanent output on paper you can touch, e.g. a printout.</p>
+   <ul>
+    <li><b>Monitor</b>: the screen. CRT (old, TV-like, bulky) or flat-panel (thin, light). Monitor + keyboard = video display terminal (VDT).</li>
+    <li><b>Printers</b> (table below).</li>
+    <li><b>Plotter</b>: draws large, exact drawings for architects and engineers (drum and flatbed types).</li>
+    <li><b>Screen image projector</b>: shows the screen on a wall for a class or meeting.</li>
+    <li><b>Voice response systems</b>: voice reproduction (pre-recorded messages, like a phone helpline) and <b>speech synthesizers</b> (turn text into speech, e.g. reading aloud to blind persons).</li>
+   </ul>
+   <div class="scroll"><table class="stack">
+    <thead><tr><th>Printer</th><th>Prints</th><th>Type</th></tr></thead>
+    <tbody>
+     <tr><td>Dot-matrix</td><td>One character at a time, from a pattern of dots</td><td>Impact (can make carbon copies), cheap, slow</td></tr>
+     <tr><td>Inkjet</td><td>Character at a time, sprays tiny ink drops</td><td>Non-impact, colour possible</td></tr>
+     <tr><td>Drum, chain/band</td><td>One line at a time</td><td>Impact, fast, fixed character set</td></tr>
+     <tr><td>Laser</td><td>One page at a time, laser + toner</td><td>Non-impact, best quality, costly</td></tr>
+    </tbody></table></div>
+  </div>
+ </div>
+ <div class="ur"><b>Asaan zabaan mein</b>Jo cheez computer ke andar data <b>daale</b> woh input (keyboard, mouse, scanner). Jo cheez nateeja <b>bahar nikaale</b> woh output (screen, printer, speaker). Impact printer kaghaz par hathora (hammer) maarta hai, non-impact nahi.</div>
+</div></section>
+
+<section class="band" id="software" style="background:var(--soft)"><div class="wrap">
+ <h2>7. Types of software</h2>
+ <div class="cols">
+  <div>
+   <p><span class="term">Hardware</span> = the physical parts you can touch (keyboard, CPU, screen). <span class="term">Software</span> = a collection of <b>programs</b>. A <span class="term">program</span> is a list of instructions the computer understands. A <span class="term">software package</span> is a group of programs that solve one kind of problem.</p>
+   <p>Both are needed and complete each other. The same hardware can do different jobs with different software. Hardware is mostly a one-time cost; software is a continuing cost.</p>
+   <div class="eg" style="background:var(--bg)"><b>Real-life example</b>A guitar is hardware. The song you play is software. The same guitar can play thousands of songs.</div>
+   <h4>System software</h4>
+   <p>Runs and controls the computer itself and helps other programs run. Examples: <b>operating systems</b> (Windows, Linux, Android), <b>language translators</b> (compiler, assembler), <b>utility programs</b> (antivirus, disk formatting, backup), <b>communications software</b>. Written by system programmers.</p>
+   <h4>Application software</h4>
+   <p>Does a specific job for the user. Examples: <b>word processing</b> (MS Word), spreadsheets (Excel), inventory management, tax returns, banking apps, WhatsApp, games. Written by application programmers.</p>
+  </div>
+  <div>
+   <div class="layers" aria-label="Layers of a computer system">
+    <div style="background:#ffe14d;color:#2a2300"><b>Users</b><small>use the system through application software</small></div>
+    <div style="background:#cddcff;color:#15203a"><b>Application software</b><small>does a specific task: Word, games, banking</small></div>
+    <div style="background:#9fb7ff;color:#15203a"><b>System software</b><small>operating system, translators, utilities</small></div>
+    <div style="background:#1d47c9;color:#fff"><b>Hardware</b><small>physical devices</small></div>
+   </div>
+   <div class="ur"><b>Asaan zabaan mein</b>System software computer ko <b>chalata</b> hai (jaise gaadi ka engine). Application software user ka <b>kaam karta</b> hai (jaise gaadi mein baith kar ghar jaana). Bina system software ke application software chal hi nahi sakta.</div>
+   <h4>Ways to get software</h4>
+   <ul><li>Buy pre-written software (cheap, ready now, may not fit exactly)</li><li>Order customized software from a vendor</li><li>Develop it in-house (own team; costly but easy to change)</li><li>Download public-domain / open-source software (free, may be less tested)</li></ul>
+   <p><span class="term">Firmware</span>: software stored permanently in ROM, acting like hardware (e.g. the program inside a washing machine or microwave).</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="os"><div class="wrap">
+ <h2>8. Operating system and its functions</h2>
+ <div class="cols">
+  <div>
+   <p>An <span class="term">operating system (OS)</span> is a set of programs that <b>controls the computer's resources</b> (CPU, memory, I/O devices) and gives the user an <b>easy interface</b> instead of the bare machine. Examples: Windows, Linux, UNIX, MS-DOS, macOS, Android.</p>
+   <p><b>Two main objectives</b>: (1) make the computer convenient to use, (2) manage its resources efficiently.</p>
+   <div class="eg"><b>Real-life example: a school principal</b>The principal decides which class uses which room (memory), which teacher teaches when (CPU time), keeps student files in order (files), lets only allowed people into the office (security), and listens to requests (commands). The OS does the same inside a computer.</div>
+  </div>
+  <div class="ur" style="margin-top:0"><b>Asaan zabaan mein</b>OS computer ka "intezamiya" (management) hai. Hardware aur user ke beech mein khada hai. Aap mouse se icon par click karte ho, OS samajh kar hardware se kaam karwata hai. Bina OS ke computer sirf ek dabba hai.</div>
+ </div>
+ <h3>Main functions of an OS</h3>
+ <div class="fn">
+  <div><b>1. Process management</b>A <span class="term">process</span> (job) is a program that is running. The OS decides which process gets the CPU and when, so the CPU never sits idle.</div>
+  <div><b>2. Memory management</b>Decides which program gets which part of main memory, and takes it back when done. Uses <span class="term">virtual memory</span> to run programs bigger than RAM.</div>
+  <div><b>3. File management</b>Creates, names, stores, opens, shares and protects files. A <span class="term">file</span> is a collection of related information with a name, data and attributes (date, size).</div>
+  <div><b>4. Security</b>Protects data from damage and strangers: user authentication (passwords), access control (who can open what), cryptography (encryption).</div>
+  <div><b>5. Command interpretation</b>Understands the user's commands. Two kinds of interface: <b>CLI</b> (type commands, like MS-DOS) and <b>GUI</b> (click icons, like Windows).</div>
+ </div>
+ <p>How well an OS works is measured by <b>throughput</b> (work done per unit time), <b>turnaround time</b> (from submitting a job to finishing it), and <b>response time</b> (from submitting a job to its first response).</p>
+ <h3>Ways an OS runs many jobs</h3>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Term</th><th>Meaning</th><th>Real-life example</th></tr></thead>
+  <tbody>
+   <tr><td>Batch processing</td><td>Jobs are collected and run one after another automatically</td><td>Bank prints all monthly statements overnight</td></tr>
+   <tr><td>Multiprogramming</td><td>Two or more programs are kept in memory; the CPU switches between them (multi-user)</td><td>A cook stirring one pot while another boils</td></tr>
+   <tr><td>Multitasking</td><td>One user runs many tasks at once on one CPU</td><td>Listening to music while typing in Word</td></tr>
+   <tr><td>Multithreading</td><td>One program split into small parts (<span class="term">threads</span>, "lightweight processes")</td><td>A browser loading images while you scroll</td></tr>
+   <tr><td>Multiprocessing</td><td>A computer with two or more CPUs working at the same time</td><td>Two cashiers at one shop</td></tr>
+   <tr><td>Time-sharing</td><td>Many users share one computer; each gets a small <span class="term">time slice</span>, so each feels it is theirs alone</td><td>A teacher giving each student 1 minute in turn, very fast</td></tr>
+  </tbody></table></div>
+ <h4>Popular operating systems</h4>
+ <ul>
+  <li><b>UNIX</b>: early 1970s, Bell Labs (Ken Thompson, Dennis Ritchie); written in C; multi-user, time-sharing; layers: kernel, shell, utilities.</li>
+  <li><b>MS-DOS</b>: Microsoft Disk Operating System; single-user, command-line; popular in the 1980s.</li>
+  <li><b>Microsoft Windows</b>: single-user, multitasking, GUI; OS of most PCs after 1990. <b>Windows NT</b>: multi-user version for servers.</li>
+  <li><b>Linux</b>: free, open-source, multitasking; named after its inventor Linus Torvalds (distributions: Red Hat, SuSE, Ubuntu).</li>
+ </ul>
+</div></section>
+
+<style>
+.sdlc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;counter-reset:ph;margin:14px 0}
+.sdlc div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;counter-increment:ph}
+.sdlc b{display:block;font-family:Outfit,sans-serif;font-size:18px;color:var(--blue)}
+.sdlc b::before{content:counter(ph) ". "}
+.sdlc i{display:block;font-size:14.5px;color:var(--mut);margin-top:6px}
+.loop{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0;font-family:Outfit,sans-serif;font-weight:600}
+.loop span{background:var(--field);color:#fff;border-radius:999px;padding:6px 12px;font-size:15px}
+.loop em{font-style:normal;color:var(--blue)}
+</style>
+<section class="band" id="sdlc" style="background:var(--soft)"><div class="wrap">
+ <h2>9. System Development Life Cycle (SDLC) <span class="star">★ Most important</span></h2>
+ <div class="cols">
+  <div>
+   <p><span class="term">SDLC</span> is the step-by-step process used to <b>plan, build, test, launch and look after</b> a computer system or software. It is called a "life cycle" because after maintenance, when big new needs appear, the cycle starts again.</p>
+   <p><b>Why use it?</b> It gives a clear plan, keeps cost and time under control, catches mistakes early, and makes sure the final system is what the user actually needed.</p>
+  </div>
+  <div class="ur" style="margin-top:0"><b>Asaan zabaan mein</b>Ghar banane ki misaal: pehle socho kya chahiye (planning), zaroorat likho (analysis), naqsha banao (design), ghar banao (development), check karo (testing), shift ho jao (implementation), phir marammat karte raho (maintenance).</div>
+ </div>
+ <div class="loop" aria-label="SDLC phases in a cycle"><span>Planning</span><em>→</em><span>Analysis</span><em>→</em><span>Design</span><em>→</em><span>Development</span><em>→</em><span>Testing</span><em>→</em><span>Implementation</span><em>→</em><span>Maintenance</span><em>↺ back to planning</em></div>
+ <p style="font-size:15px">Running example below: a school wants a <b>fee management system</b> instead of paper registers.</p>
+ <div class="sdlc">
+  <div><b>Planning (feasibility study)</b>Define the problem and decide if the project is worth doing: is it possible technically, affordable (economic), and will people use it (operational)?<i>Example: Is a computer fee system affordable for the school, and will the clerks use it?</i></div>
+  <div><b>System analysis (requirements)</b>Study the current system and collect exactly what the users need, through interviews, questionnaires and observation. Output: a requirements document.<i>Example: The clerk needs fee receipts, a list of defaulters and monthly reports.</i></div>
+  <div><b>System design</b>Plan how the new system will work: screens (input/output), database, hardware, flowcharts and algorithms. The blueprint.<i>Example: Draw the receipt screen and decide what tables store student and fee data.</i></div>
+  <div><b>Development (coding)</b>Programmers write the programs in a programming language, following the design.<i>Example: Programmers write the code for the fee system.</i></div>
+  <div><b>Testing</b>Find and fix errors (bugs). Test parts separately and together; users check it meets their needs. Debugging = removing errors.<i>Example: Enter fake students and check every receipt total is correct.</i></div>
+  <div><b>Implementation (deployment)</b>Install the system, move the old data in, train users, and switch from the old system to the new (changeover: direct, parallel, phased or pilot).<i>Example: Install it in the accounts office, train clerks, run paper and computer together for a month.</i></div>
+  <div><b>Maintenance (and evaluation)</b>Keep the system working after launch: fix new bugs, update for new needs, improve speed.<i>Example: Fee rules change next year, so the program is updated.</i></div>
+ </div>
+ <div class="eg" style="background:var(--bg)"><b>Link to your book (Ch 10 and 11)</b>The book lists 5 "software development steps": (1) analyze the problem and plan the program, (2) code the program, (3) test, debug and document it, (4) implement it, (5) evaluate and maintain it. These are the same idea as SDLC, just with fewer, merged phases. If asked, you can write either; the 7-phase SDLC is the standard answer.</div>
+ <p><b>Documentation</b> is done in every phase: written records of requirements, design, code and user guides, so anyone can understand and maintain the system later.</p>
+</div></section>
+
+<style>
+.ntype{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.ntype div{border-radius:14px;padding:14px;color:#15203a}
+.ntype b{font-family:Outfit,sans-serif;font-size:22px;display:block}
+.ntype small{display:block;font-size:14px;margin-top:6px}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0}
+.modes>div{border:1px solid var(--line);border-radius:14px;padding:14px}
+.modes h4{margin:0 0 6px;color:var(--blue)}
+.modes svg{width:100%;height:auto;display:block;margin:6px 0}
+.topo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin:14px 0}
+.topo>div{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg)}
+.topo h4{margin:0 0 4px;color:var(--blue)}
+.topo svg{width:100%;max-width:240px;height:auto;display:block;margin:4px auto 8px}
+.topo p{font-size:15px;margin:.3em 0}
+@media(max-width:760px){.ntype,.modes{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="networks"><div class="wrap">
+ <h2>10. Computer networks <span class="star">★ Most important</span></h2>
+ <div class="cols">
+  <div>
+   <p>A <span class="term">computer network</span> is a group of computers (called <span class="term">nodes</span>) connected so they can share data and resources such as printers and internet.</p>
+   <p>Every communication has 3 basic elements: a <b>sender</b> (source) who creates the message, a <b>medium</b> that carries it (cable, air, fibre), and a <b>receiver</b> (sink) who gets it.</p>
+  </div>
+  <div class="eg" style="margin-top:0"><b>Real-life example</b>When you talk to a friend: you are the sender, air carries your voice (medium), your friend is the receiver. A WhatsApp message works the same way, with the internet as the medium.</div>
+ </div>
+ <h3>Types of network: LAN, MAN, WAN</h3>
+ <div class="ntype">
+  <div style="background:#ffe14d"><b>LAN</b>Local Area Network<small>Small area: one room, building or campus. Owned by one organization. Fastest, fewest errors, cheapest.<br><br><b>Examples:</b> computer lab of your college, office network, home Wi-Fi.</small></div>
+  <div style="background:#cddcff"><b>MAN</b>Metropolitan Area Network<small>Covers a city. Has features of both LAN and WAN.<br><br><b>Examples:</b> cable TV network in a city, a bank's branches across Karachi or Lahore, city-wide Wi-Fi.</small></div>
+  <div style="background:#9fb7ff"><b>WAN</b>Wide Area Network<small>Covers countries or the whole world. Slower, more errors, more costly; often owned by many.<br><br><b>Examples:</b> the <b>Internet</b>, ATM network of a bank across Pakistan.</small></div>
+ </div>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Point</th><th>LAN</th><th>MAN</th><th>WAN</th></tr></thead>
+  <tbody>
+   <tr><td>Area</td><td>Building / campus (up to a few km)</td><td>City (up to about 50–100 km)</td><td>Country / world</td></tr>
+   <tr><td>Speed</td><td>Highest</td><td>Medium</td><td>Lowest</td></tr>
+   <tr><td>Errors</td><td>Fewest</td><td>Medium</td><td>Most</td></tr>
+   <tr><td>Cost</td><td>Low</td><td>Medium</td><td>High</td></tr>
+   <tr><td>Ownership</td><td>Usually one organization</td><td>One or several</td><td>Many organizations</td></tr>
+  </tbody></table></div>
+ <div class="ur"><b>Yaad karne ka tareeqa</b>LAN = Local (ghar/college), MAN = Metropolitan (poora shehar), WAN = Wide (poori duniya). Chhota se bada: L → M → W.</div>
+
+ <h3 id="modes">Modes of data transmission <span class="star">★ Most important</span></h3>
+ <p>This is about the <b>direction</b> in which data can travel between two devices.</p>
+ <div class="modes">
+  <div><h4>Simplex</h4>
+   <svg viewBox="0 0 240 60" role="img" aria-label="Simplex: one direction only"><rect x="2" y="14" width="56" height="32" rx="6" fill="var(--field)"/><rect x="182" y="14" width="56" height="32" rx="6" fill="var(--field)"/><text x="30" y="35" text-anchor="middle" font-size="13" fill="#fff">A</text><text x="210" y="35" text-anchor="middle" font-size="13" fill="#fff">B</text><line x1="64" y1="30" x2="168" y2="30" stroke="var(--blue)" stroke-width="3"/><path d="M176 30 l-12 -7 v14z" fill="var(--blue)"/></svg>
+   <p><b>One direction only, always.</b> A can send, B can only receive.</p><p>Examples: radio and TV broadcast, keyboard → computer, computer → printer.</p></div>
+  <div><h4>Half duplex</h4>
+   <svg viewBox="0 0 240 60" role="img" aria-label="Half duplex: both directions, one at a time"><rect x="2" y="14" width="56" height="32" rx="6" fill="var(--field)"/><rect x="182" y="14" width="56" height="32" rx="6" fill="var(--field)"/><text x="30" y="35" text-anchor="middle" font-size="13" fill="#fff">A</text><text x="210" y="35" text-anchor="middle" font-size="13" fill="#fff">B</text><line x1="72" y1="30" x2="168" y2="30" stroke="var(--blue)" stroke-width="3"/><path d="M176 30 l-12 -7 v14z" fill="var(--blue)"/><path d="M64 30 l12 -7 v14z" fill="var(--blue)"/><text x="120" y="22" text-anchor="middle" font-size="12" fill="var(--ink)">OR</text></svg>
+   <p><b>Both directions, but one at a time.</b> When A talks, B must wait.</p><p>Examples: walkie-talkie ("over!"), police wireless.</p></div>
+  <div><h4>Full duplex</h4>
+   <svg viewBox="0 0 240 60" role="img" aria-label="Full duplex: both directions at the same time"><rect x="2" y="14" width="56" height="32" rx="6" fill="var(--field)"/><rect x="182" y="14" width="56" height="32" rx="6" fill="var(--field)"/><text x="30" y="35" text-anchor="middle" font-size="13" fill="#fff">A</text><text x="210" y="35" text-anchor="middle" font-size="13" fill="#fff">B</text><line x1="64" y1="22" x2="168" y2="22" stroke="var(--blue)" stroke-width="3"/><path d="M176 22 l-12 -7 v14z" fill="var(--blue)"/><line x1="72" y1="40" x2="176" y2="40" stroke="#c99a00" stroke-width="3"/><path d="M64 40 l12 -7 v14z" fill="#c99a00"/></svg>
+   <p><b>Both directions at the same time.</b> Both can talk and listen together.</p><p>Examples: mobile phone call, video call, internet.</p></div>
+ </div>
+ <div class="ur"><b>Asaan zabaan mein</b>Simplex = one-way road (sirf ek taraf). Half duplex = ek-lane pul: dono taraf ja sakte ho magar baari baari. Full duplex = do-taraf wali sadak: dono taraf ek saath traffic.</div>
+
+ <h3 id="topologies">Network topologies <span class="star">★ Most important</span></h3>
+ <p><span class="term">Topology</span> means the <b>layout or shape</b> in which the nodes (computers) of a network are connected. Your book names four major ones (star, ring, completely connected, multi-access bus) plus hybrid. Your list asks for <b>bus, ring and star</b>, so learn those three best.</p>
+ <div class="topo">
+  <div><h4>Bus topology (multi-access bus)</h4>
+   <svg viewBox="0 0 240 110" role="img" aria-label="Bus topology"><line x1="10" y1="60" x2="230" y2="60" stroke="var(--blue)" stroke-width="4"/><g fill="var(--field)" stroke="var(--blue)"><rect x="22" y="12" width="34" height="24" rx="4"/><rect x="102" y="12" width="34" height="24" rx="4"/><rect x="182" y="12" width="34" height="24" rx="4"/><rect x="62" y="84" width="34" height="24" rx="4"/><rect x="142" y="84" width="34" height="24" rx="4"/></g><g stroke="var(--blue)" stroke-width="2"><line x1="39" y1="36" x2="39" y2="60"/><line x1="119" y1="36" x2="119" y2="60"/><line x1="199" y1="36" x2="199" y2="60"/><line x1="79" y1="60" x2="79" y2="84"/><line x1="159" y1="60" x2="159" y2="84"/></g></svg>
+   <p>All computers connect to <b>one single main cable</b> (the bus). Data travels along the cable to everyone.</p>
+   <p><b>Example:</b> a row of houses all taking water from one main pipe.</p>
+   <p><b>Pros:</b> cheap, little cable, easy to add a computer. <b>Cons:</b> if the main cable breaks, the whole network stops; slow with many users.</p></div>
+  <div><h4>Ring topology</h4>
+   <svg viewBox="0 0 240 130" role="img" aria-label="Ring topology"><circle cx="120" cy="65" r="48" fill="none" stroke="var(--blue)" stroke-width="3"/><g fill="var(--field)" stroke="var(--blue)"><rect x="103" y="5" width="34" height="24" rx="4"/><rect x="152" y="40" width="34" height="24" rx="4"/><rect x="133" y="96" width="34" height="24" rx="4"/><rect x="73" y="96" width="34" height="24" rx="4"/><rect x="54" y="40" width="34" height="24" rx="4"/></g></svg>
+   <p>Each computer connects to the <b>next one</b>, forming a closed circle. Data passes around the ring in one direction until it reaches its destination.</p>
+   <p><b>Example:</b> children sitting in a circle passing a parcel.</p>
+   <p><b>Pros:</b> orderly, no collisions, equal chance for all. <b>Cons:</b> one broken computer or link can stop the whole ring; adding a computer disturbs the ring.</p></div>
+  <div><h4>Star topology</h4>
+   <svg viewBox="0 0 240 130" role="img" aria-label="Star topology"><g stroke="var(--blue)" stroke-width="2"><line x1="120" y1="65" x2="40" y2="20"/><line x1="120" y1="65" x2="200" y2="20"/><line x1="120" y1="65" x2="40" y2="110"/><line x1="120" y1="65" x2="200" y2="110"/><line x1="120" y1="65" x2="120" y2="12"/></g><circle cx="120" cy="65" r="20" fill="#ffe14d" stroke="var(--blue)" stroke-width="2"/><text x="120" y="70" text-anchor="middle" font-size="12" fill="#2a2300">Hub</text><g fill="var(--field)" stroke="var(--blue)"><rect x="23" y="8" width="34" height="24" rx="4"/><rect x="183" y="8" width="34" height="24" rx="4"/><rect x="23" y="98" width="34" height="24" rx="4"/><rect x="183" y="98" width="34" height="24" rx="4"/><rect x="103" y="0" width="34" height="20" rx="4"/></g></svg>
+   <p>Every computer connects to <b>one central device</b> (hub, switch, or host node). All data goes through the centre.</p>
+   <p><b>Example:</b> a teacher in the middle and every student talks only through the teacher. Most offices and computer labs use star.</p>
+   <p><b>Pros:</b> easy to add or remove computers, one broken cable affects only one computer, easy to find faults. <b>Cons:</b> if the central hub fails, everything stops; needs more cable.</p></div>
+  <div><h4>Completely connected (mesh)</h4>
+   <svg viewBox="0 0 240 110" role="img" aria-label="Completely connected topology"><g stroke="var(--blue)" stroke-width="1.5"><line x1="60" y1="20" x2="180" y2="20"/><line x1="60" y1="20" x2="60" y2="90"/><line x1="60" y1="20" x2="180" y2="90"/><line x1="180" y1="20" x2="60" y2="90"/><line x1="180" y1="20" x2="180" y2="90"/><line x1="60" y1="90" x2="180" y2="90"/></g><g fill="var(--field)" stroke="var(--blue)"><circle cx="60" cy="20" r="12"/><circle cx="180" cy="20" r="12"/><circle cx="60" cy="90" r="12"/><circle cx="180" cy="90" r="12"/></g></svg>
+   <p>Every computer has a <b>direct link to every other</b> computer. Very reliable (many routes) and fast, but very costly in cables.</p></div>
+  <div style="grid-column:1/-1"><h4>Hybrid</h4>
+   <p>A mix of two or more topologies, e.g. several star networks joined by a bus. Large organizations and the Internet are hybrids.</p>
+   <div class="ur"><b>Asaan zabaan mein</b>Bus = ek lambi taar, sab uss se jude. Ring = sab gol daire mein, haath pakde. Star = sab beech wale hub se jude, jaise taare ki shakal.</div></div>
+ </div>
+ <p style="font-size:15px">Pros and cons of topologies are not written on the slides but are standard exam answers.</p>
+</div></section>
+
+<style>
+.asm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;background:var(--soft);border-radius:10px;padding:12px 14px;line-height:1.75;overflow-x:auto;white-space:pre}
+.code .on{background:var(--hl);color:var(--hlink);border-radius:4px}
+.run{background:var(--field);color:#fff;border-radius:16px;padding:18px;margin-top:18px}
+.run h3{color:#fff;margin-top:0}
+.run .grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px}
+.run table{background:#fff;color:#15203a;border-radius:10px;overflow:hidden;font-size:14.5px;font-variant-numeric:tabular-nums}
+.run th{background:#eef3ff;color:#15203a}.run td,.run th{border-color:#d5ddef;padding:7px 9px}
+.run tr.now td{background:#ffe14d}
+.run .reg{background:#fff;color:#15203a;border-radius:10px;padding:12px;text-align:center}
+.run .reg b{display:block;font-family:Outfit,sans-serif;font-size:40px;line-height:1.1}
+.run .msg{margin:12px 0 0;color:#fff;font-size:16px;min-height:3em}
+.run .ctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:end}
+.run label{display:grid;gap:3px;font-size:14px;color:#dfe7ff}
+.run input{width:6em;min-height:44px;border-radius:10px;border:1px solid #9fb4ff;padding:8px 10px;color:#15203a;background:#fff}
+.run .btn{background:#ffe14d;color:#2a2300;border-color:#ffe14d}.run .btn.ghost{background:transparent;color:#fff;border-color:#fff}
+@media(max-width:760px){.asm,.run .grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="slide213" style="background:var(--soft)"><div class="wrap">
+ <h2>11. Slide 213: an example of an assembly language program <span class="star">★ Most important</span></h2>
+ <p>This is the diagram on Ref Page 213 (Chapter 12, slides 10–13). First, three terms:</p>
+ <ul>
+  <li><span class="term">Machine language</span>: the only language the computer understands directly, written in 0s and 1s (or numbers). Very fast but hard for humans.</li>
+  <li><span class="term">Assembly language</span>: uses short English-like codes called <span class="term">mnemonics</span> (ADD, SUB, STA) instead of numbers, and names like FRST instead of memory addresses like 1000.</li>
+  <li><span class="term">Assembler</span>: a program that <b>translates</b> assembly language (source program) into machine language (object program), one instruction to one instruction.</li>
+ </ul>
+ <div class="ur"><b>Asaan zabaan mein</b>Computer sirf 0 aur 1 samajhta hai. Insaan ke liye "ADD" yaad rakhna "14" se aasaan hai. Assembler mutarjim (translator) hai jo ADD ko 14 mein badal deta hai.</div>
+
+ <h3>The four parts of the diagram</h3>
+ <div class="asm">
+  <div>
+   <h4>Part 1: the instruction table</h4>
+   <div class="scroll"><table>
+    <thead><tr><th>Mnemonic</th><th>Opcode</th><th>Meaning</th></tr></thead>
+    <tbody>
+     <tr><td>HLT</td><td>00</td><td>Halt: stop at the end of the program</td></tr>
+     <tr><td>CLA</td><td>10</td><td>Clear the A register, then add a number into it</td></tr>
+     <tr><td>ADD</td><td>14</td><td>Add a number to what is in A</td></tr>
+     <tr><td>SUB</td><td>15</td><td>Subtract a number from what is in A</td></tr>
+     <tr><td>STA</td><td>30</td><td>Store (save) A into a memory location</td></tr>
+    </tbody></table></div>
+   <p style="font-size:15px"><span class="term">Opcode</span> (operation code) = the number for the command. The <span class="term">A register</span> (accumulator) is the CPU's scratch pad where the adding happens.</p>
+   <h4>Part 3: the mapping table (made by the assembler)</h4>
+   <div class="scroll"><table><thead><tr><th>Symbolic name</th><th>Memory location</th></tr></thead><tbody><tr><td>FRST (first number)</td><td>1000</td></tr><tr><td>SCND (second number)</td><td>1001</td></tr><tr><td>ANSR (answer)</td><td>1002</td></tr></tbody></table></div>
+  </div>
+  <div>
+   <h4>Part 2: the program (adds two numbers)</h4>
+   <div class="code" id="asmcode"></div>
+   <p style="font-size:15px">The first five lines are <span class="term">pseudo-instructions</span>: they only tell the assembler where to put the program (from 0000) and the data (from 1000). The last four are real instructions.</p>
+   <h4>Part 4: the machine language result</h4>
+   <p style="font-size:15px">The assembler replaces each mnemonic with its opcode and each name with its address. The program sits at 0000–0003; the data sits at 1000–1002. Run it below to see it.</p>
+  </div>
+ </div>
+
+ <div class="run">
+  <h3>Run the program step by step</h3>
+  <div class="grid">
+   <div class="scroll"><table>
+    <thead><tr><th>Memory location</th><th>Opcode</th><th>Address</th><th>What it does</th></tr></thead>
+    <tbody id="memtb"></tbody></table></div>
+   <div>
+    <div class="reg">A register (accumulator)<b id="areg">0</b></div>
+    <p class="msg" id="asmmsg" aria-live="polite"></p>
+   </div>
+  </div>
+  <div class="ctl">
+   <label for="fv">FRST value<input id="fv" type="number" value="25"></label>
+   <label for="sv">SCND value<input id="sv" type="number" value="17"></label>
+   <button class="btn" id="stepb" type="button">Next step</button>
+   <button class="btn ghost" id="resetb" type="button">Start again</button>
+  </div>
+ </div>
+ <h4>Advantages of assembly over machine language</h4>
+ <p>Easier to understand and use, easier to find and fix errors, easier to modify, no need to remember addresses, easily relocatable, and it keeps the speed of machine language. <b>Limitations</b>: machine dependent (works on one type of computer only), needs knowledge of hardware, still low-level coding.</p>
+</div></section>
+
+<style>
+.qz{display:grid;gap:12px;margin:14px 0}
+.q{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.q p{margin:0 0 8px;font-weight:600}
+.q .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px}
+.q button{min-height:44px;text-align:left;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
+.q button:hover{border-color:var(--blue)}
+.q button.right{background:color-mix(in srgb,var(--ok) 18%,var(--bg));border-color:var(--ok)}
+.q button.wrong{background:color-mix(in srgb,var(--bad) 15%,var(--bg));border-color:var(--bad)}
+.q .why{font-size:14.5px;color:var(--mut);margin-top:8px}
+.score{position:sticky;bottom:12px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--field);color:#fff;border-radius:12px;padding:10px 16px;font-family:Outfit,sans-serif;font-size:18px;z-index:3}
+.score .btn{background:#ffe14d;color:#2a2300;border-color:#ffe14d}
+.qa details{background:var(--bg)}
+.qa details p,.qa details ul,.qa details ol{font-size:15.5px}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.tips div{background:var(--soft);border-radius:12px;padding:12px 14px}
+.tips b{display:block;font-family:Outfit,sans-serif;font-size:17px}
+</style>
+<section class="band" id="practice"><div class="wrap">
+ <h2>12. Practice: MCQs, short and long questions</h2>
+ <p>Tap an option. Green means right; the reason appears below. Your score is at the bottom of the screen.</p>
+ <div class="qz" id="quiz"></div>
+ <div class="score"><span id="scoretxt">Score: 0 / 0</span><button class="btn" id="qreset" type="button">Reset quiz</button></div>
+
+ <h3>Short questions (answer in 3–5 lines)</h3>
+ <div class="qa" id="shortqa"></div>
+
+ <h3>Long questions (how to structure your answer)</h3>
+ <div class="qa" id="longqa"></div>
+
+ <h3>Exam-day tips</h3>
+ <div class="tips">
+  <div><b>Conversions</b>Always show steps and write the base as a subscript (₂, ₈, ₁₀, ₁₆). Check your answer by converting it back.</div>
+  <div><b>Draw diagrams</b>For topologies, transmission modes, CPU (ALU + CU) and SDLC, a small labelled diagram earns marks fast.</div>
+  <div><b>Give an example</b>For every definition add one real-life example. Teachers love "e.g. walkie-talkie" for half duplex.</div>
+  <div><b>Long questions</b>Definition → diagram → points with headings → example → advantages/disadvantages → one-line conclusion.</div>
+ </div>
+ <p style="font-size:14px;color:var(--mut);margin-top:24px">Based on the Computer Fundamentals slides (Sinha &amp; Sinha) and the three topic lists. SDLC phases, topology pros and cons, and decimal-fraction conversion are standard material added because the slides do not cover them.</p>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const D='0123456789ABCDEF';
+
+/* reference tables */
+$('oct3').innerHTML=[...Array(8)].map((_,i)=>`<tr><td>${i}</td><td>${i.toString(2).padStart(3,'0')}</td></tr>`).join('');
+$('hex4').innerHTML=[...Array(8)].map((_,i)=>`<tr><td>${D[i]}</td><td>${i.toString(2).padStart(4,'0')}</td><td>${D[i+8]}</td><td>${(i+8).toString(2).padStart(4,'0')}</td></tr>`).join('');
+
+/* converter */
+const sup=n=>String(n).split('').map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'['0123456789'.indexOf(c)]).join('');
+const sub=n=>String(n).split('').map(c=>'₀₁₂₃₄₅₆₇₈₉'['0123456789'.indexOf(c)]).join('');
+function toDecSteps(s,b){
+ const ds=s.split('');const n=ds.length;
+ const terms=ds.map((c,i)=>`${c}×${b}${sup(n-1-i)}`);
+ const vals=ds.map((c,i)=>D.indexOf(c)*b**(n-1-i));
+ const total=vals.reduce((a,v)=>a+v,0);
+ return {total,html:`<p><b>Step: ${esc(s)}${sub(b)} → decimal</b> (multiply each digit by ${b} to the power of its position, then add)</p><p style="font-family:ui-monospace,monospace;overflow-wrap:anywhere">= ${terms.join(' + ')}<br>= ${vals.join(' + ')}<br>= <b>${total}${sub(10)}</b></p>`};
+}
+function fromDecSteps(n,b){
+ if(n===0)return {res:'0',html:'<p>0 is 0 in every base.</p>'};
+ const rows=[];let q=n;
+ while(q>0){rows.push([q,Math.floor(q/b),q%b]);q=Math.floor(q/b);}
+ const res=rows.map(r=>D[r[2]]).reverse().join('');
+ return {res,html:`<p><b>Step: ${n}${sub(10)} → base ${b}</b> (divide by ${b}, keep the remainders, read them from bottom to top)</p><table><thead><tr><th>Divide</th><th>Quotient</th><th>Remainder</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]} ÷ ${b}</td><td>${r[1]}</td><td>${D[r[2]]}${r[2]>9?' ('+r[2]+')':''}</td></tr>`).join('')}</tbody></table><p>Reading remainders upward: <b>${res}</b></p>`};
+}
+function groupSteps(s,from,to){
+ if(from===2){const g=to===8?3:4;const pad=s.padStart(Math.ceil(s.length/g)*g,'0');const gs=pad.match(new RegExp('.{'+g+'}','g'));const res=gs.map(x=>D[parseInt(x,2)]).join('').replace(/^0+(?=.)/,'');return {res,html:`<p><b>Shortcut:</b> group the bits in ${g}s from the right (add 0s on the left if needed), then change each group to one digit.</p><p style="font-family:ui-monospace,monospace">${gs.join(' | ')}<br>${gs.map(x=>D[parseInt(x,2)].padStart(g,' ')).join(' | ')}</p>`};}
+ const g=from===8?3:4;const gs=s.split('').map(c=>D.indexOf(c).toString(2).padStart(g,'0'));const res=gs.join('').replace(/^0+(?=.)/,'');
+ return {res,html:`<p><b>Shortcut:</b> change each ${from===8?'octal':'hex'} digit into ${g} bits, then join them.</p><p style="font-family:ui-monospace,monospace">${s.split('').map((c,i)=>`${c} → ${gs[i]}`).join('<br>')}</p>`};
+}
+function convert(){
+ const s=$('cvn').value.trim().toUpperCase().replace(/^0+(?=.)/,'');const f=+$('cvf').value,t=+$('cvt').value;const out=$('cvout');
+ if(!s){out.innerHTML='<p class="err">Type a number first.</p>';return;}
+ if(s.includes('.')){out.innerHTML='<p class="err">This converter does whole numbers only. For fractions, use the method in "Fractional numbers" above.</p>';return;}
+ const bad=s.split('').find(c=>D.indexOf(c)<0||D.indexOf(c)>=f);
+ if(bad!==undefined){out.innerHTML=`<p class="err">"${esc(bad)}" is not a valid digit in base ${f}. Base ${f} only uses ${esc(D.slice(0,f).split('').join(', '))}.</p>`;return;}
+ if(s.length>16){out.innerHTML='<p class="err">Please use a shorter number (up to 16 digits).</p>';return;}
+ let html='',res='';
+ if(f===t){res=s;html='<p>Same base, nothing to convert.</p>';}
+ else if(f===10){const r=fromDecSteps(parseInt(s,10),t);html=r.html;res=r.res;}
+ else if(t===10){const r=toDecSteps(s,f);html=r.html;res=String(r.total);}
+ else if(f===2||t===2){const r=groupSteps(s,f,t);html=r.html;res=r.res;}
+ else{const a=groupSteps(s,f,2);const b=groupSteps(a.res,2,t);html=`<p><b>Octal ↔ hex goes through binary.</b></p>${a.html}<p>Binary: ${a.res}</p>${b.html}`;res=b.res;}
+ out.innerHTML=`<p class="ans">${esc(s)}${sub(f)} = ${res}${sub(t)}</p>${html}`;
+}
+$('cvgo').addEventListener('click',convert);
+$('cvn').addEventListener('keydown',e=>{if(e.key==='Enter')convert();});
+$('cvf').addEventListener('change',convert);$('cvt').addEventListener('change',convert);
+convert();
+
+const prac=[['45₁₀ → binary','101101₂'],['1101₂ → decimal','13₁₀'],['156₁₀ → hex','9C₁₆'],['3F₁₆ → decimal','63₁₀'],['725₈ → binary','111010101₂'],['101110₂ → octal','56₈'],['11011011₂ → hex','DB₁₆'],['A5₁₆ → binary','10100101₂'],['100₁₀ → octal','144₈'],['57₈ → hex (via binary)','2F₁₆'],['101.11₂ → decimal','5.75₁₀'],['0.375₁₀ → binary','0.011₂']];
+$('cvpractice').innerHTML=prac.map(p=>`<details><summary>${p[0]}</summary><p><b>${p[1]}</b></p></details>`).join('');
+
+/* assembly runner */
+const prog=[['0000','10','1000','CLA FRST: clear A, then put FRST into A'],['0001','14','1001','ADD SCND: add SCND to A'],['0002','30','1002','STA ANSR: store A into ANSR'],['0003','00','','HLT: stop']];
+const src=['START PROGRAM AT 0000','START DATA AT 1000','SET ASIDE AN ADDRESS FOR FRST','SET ASIDE AN ADDRESS FOR SCND','SET ASIDE AN ADDRESS FOR ANSR','CLA FRST','ADD SCND','STA ANSR','HLT'];
+let st=-1,A=0,ans='',fv=25,sv=17;
+function drawAsm(){
+ $('asmcode').innerHTML=src.map((l,i)=>`<span class="${i-5===st?'on':''}">${esc(l)}</span>`).join('\n');
+ const data=[['1000','FRST',fv],['1001','SCND',sv],['1002','ANSR',ans===''?'(empty)':ans]];
+ $('memtb').innerHTML=prog.map((r,i)=>`<tr class="${i===st?'now':''}"><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]||'-'}</td><td>${esc(r[3])}</td></tr>`).join('')+'<tr><td colspan="4" style="text-align:center">⋮</td></tr>'+data.map(d=>`<tr><td>${d[0]}</td><td colspan="2">${esc(String(d[2]))}</td><td>Reserved for ${d[1]}</td></tr>`).join('');
+ $('areg').textContent=A;
+ const msgs=['Press "Next step". The CPU starts at memory location 0000.',`0000 → opcode 10 (CLA) with address 1000. A is cleared, then FRST (${fv}) is loaded: A = ${A}.`,`0001 → opcode 14 (ADD) with address 1001. SCND (${sv}) is added: A = ${fv} + ${sv} = ${A}.`,`0002 → opcode 30 (STA) with address 1002. A (${A}) is saved into ANSR.`,`0003 → opcode 00 (HLT). The program stops. Answer ${ans} is in location 1002.`];
+ $('asmmsg').textContent=msgs[st+1];
+ $('stepb').disabled=st>=3;$('stepb').style.opacity=st>=3?.5:1;
+}
+function resetAsm(){fv=Number($('fv').value)||0;sv=Number($('sv').value)||0;st=-1;A=0;ans='';drawAsm();}
+$('stepb').addEventListener('click',()=>{if(st===-1){fv=Number($('fv').value)||0;sv=Number($('sv').value)||0;}st++;if(st===0)A=fv;if(st===1)A=fv+sv;if(st===2)ans=A;drawAsm();});
+$('resetb').addEventListener('click',resetAsm);$('fv').addEventListener('change',resetAsm);$('sv').addEventListener('change',resetAsm);
+resetAsm();
+
+/* quiz */
+const Q=[
+['Which mode lets data flow in both directions but only one at a time?',['Simplex','Half duplex','Full duplex','Multiplex'],1,'Half duplex: both ways, one at a time, like a walkie-talkie.'],
+['A mobile phone call is an example of:',['Simplex','Half duplex','Full duplex','Broadcast only'],2,'Both people can talk and hear at the same time.'],
+['TV and radio broadcasting use:',['Simplex','Half duplex','Full duplex','Ring'],0,'Data flows only from station to your TV.'],
+['A network that covers a whole city is a:',['LAN','MAN','WAN','PAN'],1,'MAN = Metropolitan Area Network.'],
+['The Internet is the biggest example of a:',['LAN','MAN','WAN','Star'],2,'WAN covers countries and the world.'],
+['Which network has the highest speed and fewest errors?',['WAN','MAN','LAN','All same'],2,'LAN is small, fast and reliable.'],
+['In which topology are all computers connected to one central hub?',['Bus','Ring','Star','Mesh'],2,'Star: everything goes through the centre.'],
+['If the single main cable breaks, the whole network fails in:',['Star','Bus','Mesh','Hybrid'],1,'Bus depends on one backbone cable.'],
+['In a ring topology, each computer is connected to:',['Only the hub','Every other computer','Its two neighbours, forming a circle','The main cable'],2,'Nodes form a closed loop.'],
+['(1011)₂ in decimal is:',['9','10','11','13'],2,'8 + 0 + 2 + 1 = 11.'],
+['(25)₁₀ in binary is:',['11001','10101','11010','10011'],0,'16 + 8 + 1 = 25.'],
+['(F)₁₆ in decimal is:',['14','15','16','17'],1,'A=10 … F=15.'],
+['How many bits make one octal digit?',['2','3','4','8'],1,'8 = 2³.'],
+['How many bits make one hexadecimal digit?',['2','3','4','16'],2,'16 = 2⁴.'],
+['The base of the octal number system is:',['2','8','10','16'],1,'Octal uses 0 to 7.'],
+['The biggest digit in base 8 is:',['8','7','9','F'],1,'Always base − 1.'],
+['The first phase of SDLC is:',['Coding','Testing','Planning / feasibility study','Maintenance'],2,'First decide if the project is worth doing.'],
+['Collecting user requirements happens in which SDLC phase?',['Analysis','Design','Testing','Implementation'],0,'System analysis studies what users need.'],
+['Removing errors from a program is called:',['Coding','Debugging','Compiling','Formatting'],1,'Bugs are errors; debugging removes them.'],
+['Training users and switching to the new system happens in:',['Design','Implementation','Analysis','Planning'],1,'Implementation installs and launches the system.'],
+['Which unit actually performs calculations and comparisons?',['CU','ALU','RAM','ROM'],1,'ALU = Arithmetic Logic Unit.'],
+['Which unit coordinates all other parts of the computer?',['ALU','Control Unit','Cache','Register'],1,'CU is the manager / nervous system.'],
+['CPU consists of:',['RAM + ROM','ALU + CU','Input + Output','Monitor + Keyboard'],1,'CPU = ALU + CU.'],
+['A processor with a small set of simple, fixed-length instructions is:',['CISC','RISC','EPIC','ROM'],1,'RISC = Reduced Instruction Set Computer.'],
+['CISC processors are mostly used in:',['Personal computers','Calculators only','Printers','Routers only'],0,'Per the slides, CISC is mostly used in PCs.'],
+['Which memory loses its data when power goes off?',['ROM','Hard disk','RAM','CD-ROM'],2,'RAM is volatile.'],
+['The boot program is usually stored in:',['RAM','ROM','Cache','Register'],1,'ROM is permanent and read-only.'],
+['Very fast small memory between CPU and RAM is:',['Cache','Hard disk','Floppy','EPROM'],0,'Cache reduces the speed gap.'],
+['1 KB equals:',['1000 bytes','1024 bytes','1024 bits','8 bytes'],1,'2¹⁰ = 1024 bytes.'],
+['Magnetic tape is a ___ access device.',['Direct','Random','Sequential','Optical'],2,'You must pass earlier data first.'],
+['Which disk is read by a laser beam?',['Floppy disk','Optical disk','Winchester disk','Zip disk'],1,'CDs and DVDs are optical.'],
+['WORM stands for:',['Write Once Read Many','Write Only Read More','Work On Read Memory','Write Over Read Many'],0,'Like CD-R: burn once, read many times.'],
+['A DVD can store about:',['650 MB','1.44 MB','4.7 GB','100 KB'],2,'4.7 GB (single layer) or 8.5 GB.'],
+['Which device reads MCQ answer sheets marked with pencil?',['OCR','OMR','MICR','Plotter'],1,'Optical Mark Reader.'],
+['Bank cheque numbers are read using:',['MICR','OMR','Bar-code reader','Digitizer'],0,'Magnetic Ink Character Recognition.'],
+['Which is system software?',['MS Word','Windows','Excel','A game'],1,'An OS is system software.'],
+['Which is application software?',['Linux','Compiler','MS Word','Antivirus utility'],2,'Word does a specific user task.'],
+['Which is NOT a main function of an OS?',['Memory management','File management','Typing a letter','Security'],2,'Typing letters is done by an application.'],
+['Running music and a word processor together on one CPU is:',['Multiprocessing','Multitasking','Batch processing','Simplex'],1,'One user, many tasks.'],
+['In assembly language, the code for "Store A register" is:',['CLA','ADD','STA','HLT'],2,'STA = 30.'],
+['The opcode of HLT in the slide 213 example is:',['00','10','14','30'],0,'HLT = 00, halt.'],
+['In the slide 213 program, ANSR is mapped to memory location:',['1000','1001','1002','0003'],2,'FRST 1000, SCND 1001, ANSR 1002.'],
+['A program that translates assembly language into machine language is:',['Compiler','Assembler','Interpreter','Loader'],1,'Assembler, one-to-one translation.'],
+['The father of modern digital computers is:',['Blaise Pascal','Charles Babbage','Herman Hollerith','Leibniz'],1,'Babbage designed the Analytical Engine.'],
+['Transistors were used in which generation?',['First','Second','Third','Fourth'],1,'1st vacuum tubes, 2nd transistors, 3rd ICs.'],
+['GIGO stands for:',['Garbage In Garbage Out','Good Input Good Output','General Input General Output','Go In Go Out'],0,'Wrong input gives wrong output.']
+];
+let answered={},right=0;
+function drawQuiz(){
+ $('quiz').innerHTML=Q.map((q,i)=>`<div class="q" id="q${i}"><p>${i+1}. ${esc(q[0])}</p><div class="opts">${q[1].map((o,j)=>`<button type="button" data-q="${i}" data-o="${j}">${'ABCD'[j]}. ${esc(o)}</button>`).join('')}</div><div class="why" hidden></div></div>`).join('');
+ answered={};right=0;score();
+}
+function score(){$('scoretxt').textContent=`Score: ${right} / ${Object.keys(answered).length} answered (${Q.length} questions)`;}
+$('quiz').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;const i=+b.dataset.q,j=+b.dataset.o;if(i in answered)return;answered[i]=j;const q=Q[i];const box=$('q'+i);
+ box.querySelectorAll('button').forEach((x,k)=>{if(k===q[2])x.classList.add('right');else if(k===j)x.classList.add('wrong');});
+ if(j===q[2])right++;const w=box.querySelector('.why');w.hidden=false;w.textContent=(j===q[2]?'Correct. ':'Not quite. Answer: '+'ABCD'[q[2]]+'. ')+q[3];score();});
+$('qreset').addEventListener('click',drawQuiz);
+drawQuiz();
+
+/* short and long questions */
+const SQ=[
+['What is the difference between data and information?','Data is raw facts given as input (e.g. marks 45, 60, 72). Information is processed, meaningful data produced as output (e.g. total 177, average 59, pass). Processing data into information is called data processing.'],
+['Define ALU and CU.','ALU (Arithmetic Logic Unit) is the part of the CPU where instructions are actually executed; it does arithmetic (+ − × ÷) and logical (compare) operations. CU (Control Unit) manages and coordinates all parts of the computer; it fetches and interprets instructions using a decoder. CPU = ALU + CU.'],
+['Differentiate between RAM and ROM.','RAM: read and write, volatile (data lost when power goes), holds running programs, can be increased. ROM: read only, non-volatile, holds permanent programs like the boot program; types are PROM, EPROM, UVEPROM, EEPROM (flash).'],
+['Differentiate CISC and RISC.','CISC: large instruction set, variable-length instructions, many addressing modes, complex and costly, used in PCs. RISC: small instruction set, fixed-length instructions, fewer memory references, simpler and faster per instruction, used in workstations (and phones).'],
+['What are the modes of data transmission?','Simplex: one direction only (TV, radio, keyboard to computer). Half duplex: both directions but one at a time (walkie-talkie). Full duplex: both directions at the same time (telephone call, video call).'],
+['Differentiate between LAN, MAN and WAN.','LAN covers a building or campus, is fastest, cheapest, has fewest errors, owned by one organization (college lab). MAN covers a city (cable TV network). WAN covers countries/world, is slowest and costliest (the Internet).'],
+['What is network topology? Name its types.','Topology is the way the nodes of a network are linked. Types: bus (one shared cable), ring (closed circle), star (central hub), completely connected/mesh (every node linked to every other), and hybrid (a mix).'],
+['What is SDLC? List its phases.','SDLC (System Development Life Cycle) is the step-by-step process to develop a system: 1 Planning/feasibility, 2 Analysis (requirements), 3 Design, 4 Development (coding), 5 Testing, 6 Implementation, 7 Maintenance.'],
+['Differentiate system software and application software.','System software controls the computer and supports other programs (Windows, Linux, compilers, utilities). Application software does a specific task for the user (MS Word, Excel, banking software, games). Application software runs on top of system software.'],
+['What is an operating system? Write its functions.','An OS is a set of programs that controls the computer\'s resources and gives the user an easy interface. Functions: process management, memory management, file management, security, command interpretation (CLI/GUI). Examples: Windows, Linux, UNIX.'],
+['What is the difference between sequential and direct access?','Sequential access: data is read in the order it is stored, so you pass earlier data first (magnetic tape). Direct access: any location can be reached directly in about the same time (magnetic disk, CD).'],
+['What is an assembler?','An assembler is system software that translates an assembly language program (source program, with mnemonics like ADD, STA) into an equivalent machine language program (object program), one instruction to one instruction.'],
+['What is cache memory?','A very small, extremely fast memory placed between the CPU and main memory. It stores the most frequently used data and instructions to reduce the speed gap between the fast CPU and slower RAM.'],
+['Write any four characteristics of a computer.','Speed (works in micro/nano/picoseconds), accuracy (errors only from wrong input: GIGO), diligence (never tired), versatility (can do many kinds of tasks). Others: automatic, power of remembering, no IQ, no feelings.']
+];
+$('shortqa').innerHTML=SQ.map(q=>`<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('');
+const LQ=[
+['Explain the System Development Life Cycle (SDLC) with a diagram and example.','<ol><li>Define SDLC in two lines and say why it is used.</li><li>Draw the cycle: Planning → Analysis → Design → Development → Testing → Implementation → Maintenance → back to Planning.</li><li>Write a heading for each phase with 2–3 lines on what happens.</li><li>Use one running example (school fee system) through the phases.</li><li>End with: documentation is done throughout, and the cycle repeats when new needs arise.</li></ol>'],
+['Explain types of networks (LAN, MAN, WAN), modes of transmission and topologies.','<ol><li>Define a network and the sender–medium–receiver model.</li><li>LAN, MAN, WAN: definition, area, speed, cost, example; finish with a comparison table.</li><li>Simplex, half duplex, full duplex with arrow diagrams and examples.</li><li>Bus, ring, star (and mesh) with diagrams, one example and pros/cons each.</li></ol>'],
+['Convert the following and show all steps: (a) 952₁₀ to octal (b) 1AF₁₆ to decimal (c) 1101010₂ to octal (d) 2AB₁₆ to binary.','<p>(a) 1670₈ by division-remainder. (b) 1×256 + 10×16 + 15 = 431₁₀. (c) 001 101 010 = 152₈. (d) 0010 1010 1011 = 001010101011₂. Write each method name before the working. Use the converter above to check your own practice.</p>'],
+['Explain the basic processor and memory architecture of a computer. Describe ALU, CU, registers and types of memory.','<ol><li>Draw the CPU box with CU (decoder, registers) and ALU (accumulator, general registers), memory above (ROM, RAM, cache) and I/O on the side.</li><li>Explain CU and ALU.</li><li>Table of registers (MAR, MBR, PC, A, I, I/O).</li><li>Main memory, RAM, ROM and its types, cache.</li><li>Add CISC vs RISC if the question asks about processors.</li></ol>'],
+['What is an operating system? Explain its main functions in detail.','<ol><li>Definition and two objectives.</li><li>Layer diagram: users → application → OS → hardware.</li><li>Process, memory, file management, security, command interpretation, each with a short paragraph and example.</li><li>Mention multiprogramming, multitasking, time-sharing.</li><li>Examples of OS: Windows, Linux, UNIX, MS-DOS.</li></ol>'],
+['Explain the assembly language program on slide 213 (adding two numbers).','<ol><li>Define machine language, assembly language and assembler.</li><li>Draw the mnemonic table (HLT 00, CLA 10, ADD 14, SUB 15, STA 30).</li><li>Write the program and explain pseudo-instructions vs real instructions.</li><li>Draw the mapping table (FRST 1000, SCND 1001, ANSR 1002).</li><li>Draw the machine language memory table (0000: 10 1000 … 0003: 00) and explain each line.</li><li>Advantages of assembly over machine language.</li></ol>'],
+['Explain magnetic tape, magnetic disk and optical disk with advantages and limitations.','<ol><li>Sequential vs direct access.</li><li>Magnetic tape: structure, capacity formula, types, advantages, limitations, uses.</li><li>Magnetic disk: tracks, sectors, cylinder, access time, types, pros/cons.</li><li>Optical disk: laser, spiral track, pits and lands, CD-ROM, WORM, CD-RW, DVD, pros/cons.</li></ol>']
+];
+$('longqa').innerHTML=LQ.map(q=>`<details><summary>${esc(q[0])}</summary>${q[1]}</details>`).join('');
+}
+</script>
+</body>
+</html>
