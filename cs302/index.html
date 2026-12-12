@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS302 exam guide</title>
+<meta name="claude:search" content="A one-page beginner study guide for CS302 Digital Logic Design, lectures 1 to 18 (weeks 1 to 6), explained in simple English with Roman Urdu help boxes and everyday examples. It covers number systems, codes, logic gates, TTL and CMOS characteristics, Boolean algebra, Karnaugh maps, Quine-McCluskey, comparators, adders, ALUs, decoders, encoders and multiplexers, with a step-by-step converter, a gate playground, a K-map solver and MCQ practice. It reads like a revision notebook with highlighter tags.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: calm, friendly, very clear, for a first-time learner with 5 hours left
+   IDEA a topper's revision notebook for a circuits course: highlighter tags, Roman Urdu margin notes, worked sums
+   PICTURE the course ladder as tiles (numbers → gates → simplification → circuits → chips), then live tools: converter, gates, K-map, MUX/decoder
+   COLOUR white paper, deep ink, one ink-blue field, highlighter yellow for "most important", soft tints for notes
+   TYPE Outfit for headings + Inter for reading
+   LAYOUT laptop: title and course map across the top, sections stacked with text beside tools; phone: one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1320);--ink:light-dark(#15203a,#e7ebf5);--mut:light-dark(#4c5874,#a9b3c9);--blue:light-dark(#1d47c9,#8fb0ff);--field:light-dark(#1d47c9,#16255a);--soft:light-dark(#eef3ff,#162038);--line:light-dark(#d5ddef,#2b3654);--hl:#ffe14d;--hlink:#2a2300;--note:light-dark(#fff3df,#2a2214);--noteink:light-dark(#5a3a00,#ffd9a0);--ok:light-dark(#0d7a43,#6fe0a4);--bad:light-dark(#b3261e,#ff9b93)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.62 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Outfit,Inter,sans-serif;line-height:1.1;letter-spacing:-.015em;margin:0 0 .5em;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,40px)}h3{font-size:22px;margin-top:1.4em}h4{font-size:18px;margin-top:1.1em}
+p{margin:.5em 0 .9em;max-width:70ch}ul,ol{padding-left:1.3em;max-width:72ch}li{margin:.25em 0}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}th{font-family:Outfit,sans-serif;font-weight:600;background:var(--soft)}
+.star{display:inline-block;background:var(--hl);color:var(--hlink);font:600 13px/1 Inter,sans-serif;padding:5px 8px;border-radius:4px;vertical-align:middle;white-space:nowrap}
+.ur{background:var(--note);color:var(--noteink);border-radius:10px;padding:12px 16px;margin:14px 0;max-width:76ch}.ur b:first-child{display:block;font-family:Outfit,sans-serif;font-size:14px;margin-bottom:2px}
+.eg{background:var(--soft);border-radius:10px;padding:12px 16px;margin:14px 0;max-width:76ch}.eg b:first-child{display:block;font-family:Outfit,sans-serif;font-size:14px;color:var(--blue);margin-bottom:2px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 32px;align-items:start}
+.term{font-weight:600;color:var(--blue)}
+mark{background:var(--hl);color:var(--hlink);padding:0 3px;border-radius:3px}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0}summary{cursor:pointer;font-weight:600;min-height:28px}
+button,select,input{font:16px Inter,sans-serif;color:var(--ink)}
+.btn{min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid var(--blue);background:var(--blue);color:var(--bg);font-weight:600;cursor:pointer}.btn.ghost{background:transparent;color:var(--blue)}.btn:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+svg text{font-family:Inter,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13.5px}th,td{padding:7px 5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-weight:600;font-size:13px;color:var(--mut)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{background:var(--field);color:#fff}
+.top h1{font-size:clamp(34px,5.4vw,54px);margin-bottom:.3em}
+.top p{color:#dfe7ff;font-size:17px}
+.top .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;align-items:center}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;counter-reset:f}
+.flow a{display:block;background:#fff;color:#15203a;text-decoration:none;border-radius:12px;padding:10px 12px;box-shadow:0 3px 0 rgba(0,0,0,.25);line-height:1.3}
+.flow a b{display:block;font-family:Outfit,sans-serif;font-size:16px}
+.flow a small{display:block;color:#4c5874;font-size:13px}
+.flow a.hot{background:#ffe14d}
+.flow a:focus-visible{outline:3px solid #ffe14d;outline-offset:2px}
+.legend{font-size:14px;color:#dfe7ff;margin-top:12px}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:24px}
+.plan div{background:rgba(255,255,255,.1);border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.45}.plan b{display:block;font-family:Outfit,sans-serif;font-size:17px;color:#ffe14d}
+@media(max-width:860px){.top .grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header class="band top">
+ <div class="wrap">
+  <div class="grid">
+   <div>
+    <h1>CS302 Digital Logic Design, from zero</h1>
+    <p>Lectures 1 to 18 (Weeks 1–6), explained for someone who has never studied electronics. Every term is explained, every idea has a real-life example, the hard parts have a <b>Roman Urdu</b> note, and the tricky topics have a tool you can click.</p>
+    <p><span class="star">★ Most important</span> marks topics that come up again and again in exams. Do those first.</p>
+   </div>
+   <div>
+    <div class="flow" aria-label="Course map">
+     <a class="hot" href="#numbers"><b>Numbers</b><small>L1–4 binary, hex, 2's comp, codes</small></a>
+     <a class="hot" href="#gates"><b>Gates</b><small>L5–6 AND, OR, NOT, NAND…</small></a>
+     <a href="#ttl"><b>TTL / CMOS</b><small>L6–7 voltages, noise, delay</small></a>
+     <a class="hot" href="#boolean"><b>Boolean</b><small>L8–9 laws, DeMorgan, SOP/POS</small></a>
+     <a class="hot" href="#kmap"><b>K-maps</b><small>L10–12 simplify, QM</small></a>
+     <a class="hot" href="#adders"><b>Circuits</b><small>L12–16 comparator, adders, ALU</small></a>
+     <a class="hot" href="#msi"><b>MSI chips</b><small>L16–18 decoder, encoder, MUX</small></a>
+     <a href="#mock"><b>Mock paper</b><small>27 MCQs, 3 short, 3 long</small></a>
+    </div>
+    <p class="legend">Weeks 1–6 climb a ladder: numbers → gates that work on them → making gate circuits smaller (Boolean, K-maps) → useful circuits (adders, comparators) → ready-made chips (decoders, MUX). Yellow tiles are the most important.</p>
+   </div>
+  </div>
+  <div class="plan">
+   <div><b>Hour 1</b>★ Number systems: conversions, 2's complement, overflow. Do 5 conversions in the converter.</div>
+   <div><b>Hour 2</b>★ Codes (BCD, Gray, parity) and logic gates: truth tables, NAND/NOR universal. Skim TTL/CMOS numbers.</div>
+   <div><b>Hour 3</b>★ Boolean algebra (12 rules, DeMorgan, SOP/POS) and K-maps. Solve 5 maps, check them with the solver.</div>
+   <div><b>Hour 4</b>★ Comparator, parity generator, adders, BCD adder, ALU, decoder, encoder, MUX.</div>
+   <div><b>Last hour</b>Do the mock paper at the bottom (27 MCQs, 3 short, 3 long). Re-read the topics you got wrong, then try a second paper.</div>
+  </div>
+ </div>
+</header>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .in{display:flex;gap:4px;overflow-x:auto;padding:6px max(5vw,16px);scrollbar-width:thin}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14.5px;padding:10px 12px;border-radius:8px;white-space:nowrap}
+.nav a:hover,.nav a:focus-visible{background:var(--soft)}
+.nav a.k{font-weight:600}.nav a.k::after{content:" ★";color:#c99a00}
+@media(max-width:900px){.nav{position:static}}
+.tool{background:var(--field);color:#fff;border-radius:16px;padding:20px;margin:22px 0}
+.tool h3,.tool h4{color:#fff;margin-top:0}
+.tool p{color:#dfe7ff}
+.tool .row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.tool label{display:grid;gap:4px;font-size:14px;color:#dfe7ff}
+.tool input,.tool select{min-height:44px;border-radius:10px;border:1px solid #9fb4ff;background:#fff;color:#15203a;padding:8px 12px}
+.tool .btn{background:#ffe14d;color:#2a2300;border-color:#ffe14d}
+.tool .btn.ghost{background:transparent;color:#fff;border-color:#fff}
+.tool .panel{background:#fff;color:#15203a;border-radius:12px;padding:14px 16px;margin-top:14px;overflow-x:auto}
+.tool .panel table{font-size:15px;width:auto;min-width:240px}.tool .panel td,.tool .panel th{padding:4px 12px;border-color:#d5ddef}.tool .panel th{background:#eef3ff;color:#15203a}
+.tool .panel p,.tool .panel li,.kres p,.kres li,.tool .panel b{color:#15203a}
+.big{font-family:Outfit,sans-serif;font-size:clamp(22px,3.6vw,32px);font-weight:700;color:#1d47c9;overflow-wrap:anywhere;margin:0 0 8px}
+.err{color:#b3261e;font-weight:600}
+.sum{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;background:var(--soft);border-radius:8px;padding:10px 14px;overflow-x:auto;white-space:pre;line-height:1.55;margin:10px 0}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+.ov{text-decoration:overline}
+</style>
+<nav class="nav"><div class="in">
+ <a href="#basics">1. Digital basics</a><a class="k" href="#numbers">2. Numbers</a><a class="k" href="#codes">3. Codes</a><a class="k" href="#gates">4. Gates</a><a href="#ttl">5. TTL/CMOS</a><a class="k" href="#boolean">6. Boolean</a><a class="k" href="#kmap">7. K-maps</a><a class="k" href="#adders">8. Combinational</a><a class="k" href="#msi">9. Decoder/MUX</a><a class="k" href="#mock">10. Mock paper and practice</a>
+</div></nav>
+
+<section class="band" id="basics"><div class="wrap">
+ <h2>1. Analogue vs digital: why computers use 0 and 1 <span style="font-size:16px;color:var(--mut)">Lecture 1</span></h2>
+ <div class="cols">
+  <div>
+   <p>Most things in nature change <b>smoothly</b>: sunlight slowly brightens in the morning, temperature slowly rises and falls, a car speeds up gradually. Such a smoothly changing quantity is called <span class="term">analogue</span> (continuous).</p>
+   <p>A <span class="term">digital</span> quantity is measured only at fixed moments, giving separate (discrete) values. Taking these measurements is called <span class="term">sampling</span>. More samples = closer to the real signal; too few samples (<span class="term">under-sampling</span>) loses peaks and dips.</p>
+   <div class="eg"><b>Real-life example</b>A video of a cricket ball is really many still photos per second. Each photo is a "sample". With enough photos the ball looks smooth; with too few it jumps.</div>
+   <p>Real quantities are turned into electrical signals by a <span class="term">transducer</span> (e.g. a temperature sensor). An <span class="term">ADC</span> (analogue-to-digital converter) samples them into numbers; a <span class="term">DAC</span> turns numbers back into a smooth signal.</p>
+  </div>
+  <div>
+   <h4 style="margin-top:0">Why digital systems use only two values</h4>
+   <p>A digital circuit only needs to tell apart <b>two voltages</b>: about <b>+5 V = 1</b> and <b>0 V = 0</b>. Two states can mean many things: on/off, yes/no, black/white, hot/cold. By combining bits we can represent any number. Example: 39 = 100111, stored as +5 V, 0 V, 0 V, +5 V, +5 V, +5 V.</p>
+   <h4>Advantages of digital (from the lecture)</h4>
+   <ul>
+    <li>Storing and processing data is more efficient</li>
+    <li>Transmission is more efficient and reliable (fewer errors)</li>
+    <li>Errors are easier to detect and correct (e.g. the <b>parity bit</b>)</li>
+    <li>Digital audio and video can be copied exactly, with no loss</li>
+    <li>Digital circuits are easy to design: only two states</li>
+   </ul>
+   <div class="ur"><b>Asaan zabaan mein</b>Analogue = dhalaan (slope), har point par value. Digital = seerhiyan (stairs), sirf chand fixed values. Computer seerhiyon wala hai: sirf 0 aur 1.</div>
+  </div>
+ </div>
+ <p>A digital system is built from <b>logic gates</b> (the basic building blocks), which make <b>combinational circuits</b> (adders, comparators, decoders, multiplexers), <b>programmable logic devices</b> (PLDs), <b>memory</b> (flip-flops) and <b>interfacing</b> parts (ADC/DAC). This guide covers numbers, gates and combinational circuits (Weeks 1–6). The lecture's example: a controller that keeps water in a vessel at a fixed temperature using a sensor, an ADC, a digital controller, a DAC and a heater.</p>
+</div></section>
+
+<section class="band" id="numbers" style="background:var(--soft)"><div class="wrap">
+ <h2>2. Number systems <span class="star">★ Most important</span> <span style="font-size:16px;color:var(--mut)">Lectures 1–4</span></h2>
+ <div class="cols">
+  <div>
+   <p>In a <span class="term">positional number system</span>, a digit's value depends on its <b>position</b>. Each position has a <span class="term">weight</span> = base<sup>position</sup>. The <span class="term">base</span> (radix) is how many digits the system has.</p>
+   <div class="eg" style="background:var(--bg)"><b>Real-life example</b>In 555 rupees, each 5 is worth something different: 500 + 50 + 5. That is the positional idea.</div>
+   <p>The rightmost bit is the <span class="term">LSB</span> (least significant bit, weight 1). The leftmost is the <span class="term">MSB</span> (most significant bit). Binary weights: …128, 64, 32, 16, 8, 4, 2, 1 . ½, ¼, ⅛…</p>
+  </div>
+  <div class="scroll"><table>
+   <thead><tr><th>System</th><th>Base</th><th>Digits</th><th>Group of bits</th></tr></thead>
+   <tbody>
+    <tr><td>Binary</td><td>2</td><td>0, 1</td><td>1 bit</td></tr>
+    <tr><td>Octal</td><td>8</td><td>0–7</td><td>3 bits</td></tr>
+    <tr><td>Decimal</td><td>10</td><td>0–9</td><td>-</td></tr>
+    <tr><td>Hexadecimal</td><td>16</td><td>0–9, A–F (A=10 … F=15)</td><td>4 bits</td></tr>
+   </tbody></table>
+   <div class="ur" style="background:var(--note)"><b>Asaan zabaan mein</b>Hexa mein ek digit = 4 bits, octal mein ek digit = 3 bits. Isi liye hexa lambi binary ko chhota likhne ka tareeqa hai.</div>
+  </div>
+ </div>
+
+ <h3>Conversion methods (with names, as in your handouts)</h3>
+ <div class="cols">
+  <div>
+   <h4>Binary → decimal: Sum-of-Weights</h4>
+   <div class="sum">10110₂ = 1×2⁴ + 0×2³ + 1×2² + 1×2¹ + 0×2⁰
+       = 16 + 4 + 2 = <b>22₁₀</b></div>
+   <p><b>Sum of non-zero terms</b> (quicker): just add the weights where the bit is 1. Fractions work the same: 1011.101₂ = 8+2+1 + 0.5+0.125 = <b>11.625</b>.</p>
+   <h4>Decimal → binary: Repeated Division-by-2</h4>
+   <div class="sum">392 ÷ 2 = 196 r 0
+196 ÷ 2 =  98 r 0
+ 98 ÷ 2 =  49 r 0
+ 49 ÷ 2 =  24 r 1
+ 24 ÷ 2 =  12 r 0
+ 12 ÷ 2 =   6 r 0
+  6 ÷ 2 =   3 r 0
+  3 ÷ 2 =   1 r 1
+  1 ÷ 2 =   0 r 1   ↑ read upward
+392₁₀ = <b>110001000₂</b></div>
+  </div>
+  <div>
+   <h4>Decimal fraction → binary: Repeated Multiplication-by-2</h4>
+   <div class="sum">0.625 × 2 = <b>1</b>.25
+0.25  × 2 = <b>0</b>.5
+0.5   × 2 = <b>1</b>.0   ↓ read downward
+0.625₁₀ = <b>0.101₂</b></div>
+   <h4>Hex and octal</h4>
+   <p>Binary → hex: group 4 bits from the right. Binary → octal: group 3 bits from the right. Decimal → hex/octal: repeated division by 16 or 8. Hex/octal → decimal: sum of weights.</p>
+   <div class="sum">2075₁₀ ÷ 8 → remainders 3, 3, 0, 4 → <b>4033₈</b>
+4033₈ = 4×512 + 0×64 + 3×8 + 3 = <b>2075₁₀</b>
+1 101 100 000 110₂ → 001 101 100 000 110 → <b>15406₈</b>
+CA02₁₆ = 12×4096 + 10×256 + 0 + 2 = <b>51714₁₀</b></div>
+  </div>
+ </div>
+
+ <div class="tool" id="conv">
+  <h3>Try it: step-by-step converter</h3>
+  <p>Whole numbers in any of the four bases, and fractions like 0.625 or 101.11. Shows the working the way your handouts do.</p>
+  <div class="row">
+   <label for="cvn">Number<input id="cvn" value="392" autocomplete="off" spellcheck="false" style="width:12em"></label>
+   <label for="cvf">From<select id="cvf"><option value="2">Binary</option><option value="8">Octal</option><option value="10" selected>Decimal</option><option value="16">Hex</option></select></label>
+   <label for="cvt">To<select id="cvt"><option value="2" selected>Binary</option><option value="8">Octal</option><option value="10">Decimal</option><option value="16">Hex</option></select></label>
+   <button class="btn" id="cvgo" type="button">Show steps</button>
+  </div>
+  <div class="panel" id="cvout" aria-live="polite"></div>
+ </div>
+
+ <h3>Binary arithmetic</h3>
+ <div class="cols">
+  <div class="scroll"><table>
+   <thead><tr><th>Add</th><th>Sum</th><th>Carry</th><th>Subtract</th><th>Diff</th><th>Borrow</th></tr></thead>
+   <tbody class="mono"><tr><td>0+0</td><td>0</td><td>0</td><td>0−0</td><td>0</td><td>0</td></tr><tr><td>0+1</td><td>1</td><td>0</td><td>1−0</td><td>1</td><td>0</td></tr><tr><td>1+0</td><td>1</td><td>0</td><td>1−1</td><td>0</td><td>0</td></tr><tr><td>1+1</td><td>0</td><td>1</td><td>0−1</td><td>1</td><td>1</td></tr></tbody></table>
+   <p style="font-size:15px">Also: 1+1+1 = 1, carry 1. Multiplication is like decimal: 0×0=0, 0×1=0, 1×1=1.</p></div>
+  <div class="ur" style="margin-top:0"><b>Yaad rakhein</b>1 + 1 = 10 (yani "do"), is liye sum 0 likho aur 1 carry karo. Bilkul waise jaise decimal mein 9 + 3 = 12: 2 likho, 1 carry.</div>
+ </div>
+
+ <h3>Signed numbers: sign-magnitude, 1's and 2's complement <span class="star">★</span></h3>
+ <p>To store negative numbers, the <b>MSB is the sign bit</b>: 0 = positive, 1 = negative.</p>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Form</th><th>How to make −25 (8 bits)</th><th>Result</th></tr></thead>
+  <tbody>
+   <tr><td>Sign-magnitude</td><td>+25 = 00011001, change sign bit to 1</td><td class="mono">10011001</td></tr>
+   <tr><td>1's complement</td><td>Flip every bit of +25</td><td class="mono">11100110</td></tr>
+   <tr><td>2's complement</td><td>1's complement + 1</td><td class="mono">11100111</td></tr>
+  </tbody></table></div>
+ <div class="eg" style="background:var(--bg)"><b>Shortcut for 2's complement</b>Starting from the right, copy the bits up to and including the first 1, then flip all the rest. 00011001 → copy "1", flip the rest → 11100111.</div>
+ <p><b>Why 2's complement?</b> Subtraction becomes addition: A − B = A + (2's complement of B). Ignore the final carry out. Computers use it because there is only one zero and one adder circuit does both jobs.</p>
+ <div class="cols">
+  <div>
+   <h4>Range of n bits</h4>
+   <ul><li>Unsigned: 0 to 2ⁿ − 1 (3 bits: 0 to 7)</li><li>2's complement: −2ⁿ⁻¹ to +(2ⁿ⁻¹ − 1) (4 bits: −8 to +7; 8 bits: −128 to +127)</li></ul>
+  </div>
+  <div>
+   <h4>Overflow</h4>
+   <p>The answer is too big for the bits. In 2's complement, overflow happens <b>only when both numbers have the same sign and the answer's sign is opposite</b>. Example (4-bit): 0111 (+7) + 0010 (+2) = 1001, which reads as negative, so it overflowed (+9 does not fit in −8…+7).</p>
+  </div>
+ </div>
+ <div class="ur"><b>Asaan zabaan mein</b>Overflow = glass mein zyada paani daal diya, bahar gir gaya. Do positive jodo aur jawab negative aaye, ya do negative jodo aur jawab positive aaye, to overflow hai.</div>
+
+ <h3>Floating-point numbers (IEEE 754, single precision)</h3>
+ <div class="cols">
+  <div>
+   <p>Used for very large, very small and fractional numbers (like scientific notation 6.02 × 10²³). 32 bits: <b>1 sign bit, 8 exponent bits, 23 mantissa bits</b>. The exponent is stored <b>biased by 127</b> (add 127). The leading 1 of the normalized mantissa is not stored (the <span class="term">hidden bit</span>). Exponent 0 and 255 are reserved for zero and infinity.</p>
+  </div>
+  <div class="sum">Example from your handout: 6918.3125
+= 1101100000110.0101₂
+= 1.1011000001100101 × 2¹²
+Sign = 0
+Exponent = 12 + 127 = 139 = 10001011
+Mantissa = 10110000011001010000000
+→ 0 10001011 10110000011001010000000</div>
+ </div>
+</div></section>
+
+<section class="band" id="codes"><div class="wrap">
+ <h2>3. Codes: BCD, Excess-3, Gray, ASCII, parity <span class="star">★ Most important</span> <span style="font-size:16px;color:var(--mut)">Lecture 4</span></h2>
+ <div class="cols">
+  <div>
+   <h4 style="margin-top:0">BCD (Binary Coded Decimal) / 8421 code</h4>
+   <p>Each <b>decimal digit</b> is written separately as 4 bits. Only 0000–1001 (0–9) are valid; 1010–1111 are <b>invalid</b>. Used in calculators, digital clocks and counters.</p>
+   <div class="sum">259₁₀ → 2 | 5 | 9 → <b>0010 0101 1001</b> (BCD)
+Binary of 259 would be 100000011, different!</div>
+   <h4>BCD addition rule <span class="star">★</span></h4>
+   <p>Add like binary. If a 4-bit sum is <b>more than 9</b> or produces a <b>carry</b>, <b>add 6 (0110)</b> to fix it.</p>
+   <div class="sum">  8 → 1000
++ 7 → 0111
+     ------
+      1111   (15, invalid)
+    + 0110   (add 6)
+   1 0101   → BCD 0001 0101 = <b>15</b></div>
+  </div>
+  <div>
+   <h4 style="margin-top:0">Excess-3 code</h4>
+   <p>BCD + 3. Digit 5 → 5+3 = 8 → <b>1000</b>. It is a <span class="term">biased (excess) code</span>; floating-point exponents use the same idea (excess-127).</p>
+   <h4>Gray code</h4>
+   <p>Only <b>one bit changes</b> between neighbouring numbers. Used in <b>shaft/position encoders</b> (e.g. telling the exact angle of a rotating solar panel) so a reading never jumps wildly during a change.</p>
+   <div class="sum">Binary → Gray: keep MSB, then XOR each pair of neighbours
+  1 0 1 1 (binary 11)
+  1 1 1 0  (Gray)
+Gray → Binary: keep MSB, then XOR the binary bit just found
+  with the next Gray bit</div>
+   <h4>ASCII</h4>
+   <p>American Standard Code for Information Interchange: a <b>7-bit</b> code (128 characters) for letters, digits and symbols. 'A' = 65 = 1000001, 'a' = 97, '0' = 48. <b>Extended ASCII</b> uses 8 bits (256 characters).</p>
+  </div>
+ </div>
+ <h4>Parity method (error detection)</h4>
+ <p>An extra <span class="term">parity bit</span> is added so the total number of 1s is <b>even</b> (even parity) or <b>odd</b> (odd parity). The receiver counts the 1s; if the count is wrong, a <b>single-bit error</b> happened. It cannot detect two errors.</p>
+ <div class="eg"><b>Example</b>Data 1010001 has three 1s. Even parity bit = 1 (total 4, even). Odd parity bit = 0 (total stays 3, odd).</div>
+ <div class="ur"><b>Asaan zabaan mein</b>BCD = har decimal digit ko alag 4-bit dabbe mein rakho. Gray = ek waqt mein sirf ek bit badle. Parity = "1 ginti" ka chowkidar: ginti ghalat ho to ghalti pakdi gayi.</div>
+ <div class="tool" id="codetool">
+  <h4>Try it: decimal → all codes</h4>
+  <div class="row"><label for="cdn">Decimal number (0–9999)<input id="cdn" type="number" min="0" max="9999" value="59" style="width:9em"></label></div>
+  <div class="panel" id="cdout" aria-live="polite"></div>
+ </div>
+</div></section>
+
+<style>
+.gates{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin:14px 0}
+.gate{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg)}
+.gate h4{margin:0 0 4px;color:var(--blue)}
+.gate svg{width:100%;max-width:220px;height:auto;display:block;margin:2px auto 4px}
+.gate table{font-size:14px;width:auto;margin:4px 0}.gate td,.gate th{padding:3px 10px;text-align:center}
+.gate p{font-size:15px;margin:.3em 0}
+.play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px;align-items:start}
+.sw{display:flex;gap:10px;flex-wrap:wrap}
+.sw button{min-width:96px;min-height:56px;border-radius:12px;border:2px solid #fff;background:transparent;color:#fff;font:600 18px Outfit,sans-serif;cursor:pointer}
+.sw button[aria-pressed=true]{background:#ffe14d;color:#2a2300;border-color:#ffe14d}
+.outs{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.outs div{background:#fff;color:#15203a;border-radius:10px;padding:8px 10px;text-align:center;font-size:14px}
+.outs b{display:block;font:700 26px Outfit,sans-serif}
+.outs .on b{color:#0d7a43}.outs .off b{color:#9aa3b8}
+.lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}
+.lv>div{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.lv h4{margin:0 0 6px;color:var(--blue)}
+.lvbar{position:relative;height:200px;border-radius:8px;overflow:hidden;font-size:13px;line-height:1.2}
+.lvbar div{position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:2px 6px}
+@media(max-width:760px){.play,.lv{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="gates" style="background:var(--soft)"><div class="wrap">
+ <h2>4. Logic gates <span class="star">★ Most important</span> <span style="font-size:16px;color:var(--mut)">Lectures 5–6</span></h2>
+ <div class="cols">
+  <div>
+   <p>A <span class="term">logic gate</span> is a tiny electronic circuit that takes one or more input bits and gives one output bit by a fixed rule. Gates are the <b>basic building blocks</b> of every digital circuit. A <span class="term">truth table</span> (function table) lists the output for every possible input combination: n inputs give 2ⁿ rows.</p>
+   <p>Gates are sold in <span class="term">ICs</span> (integrated circuits, "chips"), usually 14 pins with 4 gates inside, e.g. <b>7400</b> = four 2-input NAND gates.</p>
+  </div>
+  <div class="ur" style="margin-top:0;background:var(--note)"><b>Asaan zabaan mein</b>AND = "dono chahiye" (ghar ki chaabi AUR alarm code). OR = "koi ek bhi chalega" (ghar ke do darwaze). NOT = "ulta kar do". NAND/NOR = AND/OR ka ulta. XOR = "sirf jab dono alag hon".</div>
+ </div>
+ <div class="gates" id="gatecards"></div>
+ <div class="cols">
+  <div>
+   <h4>Universal gates <span class="star">★</span></h4>
+   <p><b>NAND</b> and <b>NOR</b> are called <span class="term">universal gates</span> because <b>any</b> other gate (NOT, AND, OR…) can be built using only NAND gates, or only NOR gates. Factories like this: one gate type for everything.</p>
+   <div class="sum">Using only NAND:
+NOT A  = A NAND A
+A AND B = NOT(A NAND B)    → 2 NANDs
+A OR B  = (NOT A) NAND (NOT B) → 3 NANDs
+Using only NOR:
+NOT A  = A NOR A
+A OR B  = NOT(A NOR B)     → 2 NORs
+A AND B = (NOT A) NOR (NOT B) → 3 NORs</div>
+  </div>
+  <div>
+   <h4>Gate applications from the lectures</h4>
+   <ul>
+    <li><b>AND</b>: <b>enable/disable</b> a device: a counter only counts while the enable input B = 1.</li>
+    <li><b>OR</b>: car door alarm: each of the 4 doors gives 1 when open; if <i>any</i> door is open, the alarm sounds.</li>
+    <li><b>NAND</b>: warehouse exhaust fans: each working fan gives 1. All 3 working → NAND = 0. If <i>any</i> fan fails, NAND = 1 and the alarm rings.</li>
+    <li><b>NOR</b>: washing machine: 3 sensors give 1 for lid open, water too low or overloaded. All 0 (normal) → NOR = 1, machine runs. Any problem → NOR = 0 and the machine switches off.</li>
+    <li><b>XOR</b>: detects different inputs; 3 XOR gates detect an <b>odd number of 1s</b> in 4 bits (parity), half adder sum.</li>
+    <li><b>XNOR</b>: equality detector (1 when bits are the same), comparators.</li>
+   </ul>
+   <h4>Common gate ICs (74XX series)</h4>
+   <p style="font-size:15px">7400 quad 2-in NAND · 7402 quad 2-in NOR · 7404 hex inverter (6 NOTs) · 7408 quad 2-in AND · 7432 quad 2-in OR · 7486 quad 2-in XOR · 74XX10 triple 3-in NAND · 74XX20 dual 4-in NAND · 74XX30 8-in NAND · 74XX133 13-in NAND.</p>
+  </div>
+ </div>
+ <div class="tool" id="gateplay">
+  <h3>Gate playground</h3>
+  <p>Tap A and B to switch them between 0 and 1. All seven gates update at once. Do all four combinations and you have written every truth table.</p>
+  <div class="play">
+   <div class="sw"><button type="button" id="ga" aria-pressed="false">A = 0</button><button type="button" id="gb" aria-pressed="false">B = 0</button></div>
+   <div class="outs" id="gouts"></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="ttl"><div class="wrap">
+ <h2>5. TTL and CMOS: how real gates behave <span style="font-size:16px;color:var(--mut)">Lectures 6–7</span></h2>
+ <div class="cols">
+  <div>
+   <p>Gates are built with two main technologies:</p>
+   <ul>
+    <li><span class="term">TTL</span> (Transistor-Transistor Logic): uses bipolar transistors, <b>+5 V</b> supply, faster, uses more power. Series: 74 (standard), 74S (Schottky), 74AS, <b>74LS</b> (low-power Schottky), 74ALS, 74F (fast).</li>
+    <li><span class="term">CMOS</span> (Complementary MOS): uses MOSFETs, <b>very low power</b>, slower (older types), +5 V or +3.3 V. Series: 74HC/HCT, 74AC/ACT, 74AHC, 74LV, 74LVC, 74ALVC.</li>
+   </ul>
+   <p>CMOS chips are sensitive to <b>static electricity</b>; handle them carefully. Unused inputs must not be left floating; tie them to a used input or to the right logic level.</p>
+  </div>
+  <div class="eg" style="margin-top:0"><b>Real-life example</b>Your phone uses CMOS because battery life matters most. A circuit on a mains power supply that needs speed could use TTL. Mixing 5 V and 3.3 V CMOS directly is not allowed.</div>
+ </div>
+ <h3>1. Logic levels and 2. noise margin</h3>
+ <p>A gate does not need exactly 5 V or 0 V. It accepts a <b>range</b>. V<sub>IH</sub>/V<sub>IL</sub> = what an <b>input</b> accepts as high/low; V<sub>OH</sub>/V<sub>OL</sub> = what an <b>output</b> guarantees. Voltages between V<sub>IL(max)</sub> and V<sub>IH(min)</sub> are <b>not allowed</b> (unpredictable).</p>
+ <div class="lv" id="levels"></div>
+ <div class="cols">
+  <div>
+   <p><span class="term">Noise</span> is unwanted voltage picked up from nearby wires. <span class="term">Noise margin</span> = how much noise a gate can tolerate.</p>
+   <div class="sum">V<sub>NH</sub> = V<sub>OH(min)</sub> − V<sub>IH(min)</sub>
+V<sub>NL</sub> = V<sub>IL(max)</sub> − V<sub>OL(max)</sub>
+
+TTL 5 V:   V<sub>NH</sub> = 2.4 − 2.0 = 0.4 V   V<sub>NL</sub> = 0.8 − 0.4 = 0.4 V
+CMOS 5 V:  V<sub>NH</sub> = 4.4 − 3.5 = 0.9 V   V<sub>NL</sub> = 1.5 − 0.33 = 1.17 V
+CMOS 3.3V: V<sub>NH</sub> = 0.4 V              V<sub>NL</sub> = 0.4 V</div>
+   <p>So <b>CMOS 5 V works best in noisy places</b>.</p>
+  </div>
+  <div class="ur" style="margin-top:0"><b>Asaan zabaan mein</b>Noise margin "hifazati faasla" hai. Jaise sadak par lane ke beech khaali jagah: thoda idhar udhar ho jao to bhi accident nahi hota.</div>
+ </div>
+ <h3>3. Power dissipation, 4. propagation delay, 5. speed-power product, 6. fan-out</h3>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Parameter</th><th>Meaning</th><th>Key facts from the lecture</th></tr></thead>
+  <tbody>
+   <tr><td>Power dissipation</td><td>Power the gate uses (turns into heat)</td><td>TTL: constant. P<sub>D</sub> = V<sub>CC</sub>(I<sub>CCH</sub> + I<sub>CCL</sub>)/2; with I<sub>CCH</sub> = 1.5 mA, I<sub>CCL</sub> = 3 mA: 5 × 4.5 / 2 = <b>11.25 mW</b>. LS-TTL gate ≈ 2.2 mW. CMOS: rises with frequency, P<sub>D</sub> = (C<sub>PD</sub> + C<sub>L</sub>)V<sub>DD</sub>²f; HCMOS 2.75 µW static, 170 µW at 100 kHz.</td></tr>
+   <tr><td>Propagation delay</td><td>Time between an input change and the output change</td><td>t<sub>PHL</sub> (output high→low), t<sub>PLH</sub> (low→high), measured at the 50% points. Smaller delay = higher frequency. 3 ns is faster than 10 ns.</td></tr>
+   <tr><td>Speed-Power Product (SPP)</td><td>Delay × power, in joules</td><td>SPP = t<sub>P</sub> × P<sub>D</sub>. <b>Lower is better.</b></td></tr>
+   <tr><td>Fan-out</td><td>How many inputs of the same family one output can drive</td><td>For 7400: I<sub>OH</sub>/I<sub>IH</sub> = 400 µA/40 µA = I<sub>OL</sub>/I<sub>IL</sub> = 16 mA/1.6 mA = <b>10 unit loads</b>. Too many loads lower V<sub>OH</sub> and the noise margin. CMOS fan-out is very high.</td></tr>
+  </tbody></table></div>
+ <div class="eg"><b>The lecture's example for propagation delay</b>A cricket stadium has three gates whose guards take 1, 1.5 and 2 minutes per ticket. After 30 minutes, gate C has the longest queue because its "propagation delay" is the biggest.</div>
+</div></section>
+
+<style>
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px;margin:12px 0}
+.rules div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:15px}
+.rules b{font-family:Outfit,sans-serif;color:var(--blue);margin-right:6px}
+</style>
+<section class="band" id="boolean" style="background:var(--soft)"><div class="wrap">
+ <h2>6. Boolean algebra and logic simplification <span class="star">★ Most important</span> <span style="font-size:16px;color:var(--mut)">Lectures 8–9</span></h2>
+ <div class="cols">
+  <div>
+   <p><span class="term">Boolean algebra</span> is maths for 0 and 1. Any digital circuit, however complex, can be written as a Boolean expression, and a shorter expression = fewer gates = cheaper, faster circuit.</p>
+   <ul>
+    <li><span class="term">Variable</span>: a letter that is 0 or 1 (A, B, C).</li>
+    <li><span class="term">Complement</span>: the opposite, written with a bar: <span class="ov">A</span> (read "A bar" or "A not").</li>
+    <li><span class="term">Literal</span>: a variable or its complement.</li>
+    <li><b>Boolean addition = OR</b>: 1 + 1 = 1. A <span class="term">sum term</span> is literals ORed: A + <span class="ov">B</span> + C.</li>
+    <li><b>Boolean multiplication = AND</b>. A <span class="term">product term</span> is literals ANDed: A<span class="ov">B</span>C.</li>
+   </ul>
+  </div>
+  <div>
+   <h4 style="margin-top:0">Laws</h4>
+   <ul>
+    <li><b>Commutative</b>: A + B = B + A; AB = BA</li>
+    <li><b>Associative</b>: A + (B + C) = (A + B) + C; A(BC) = (AB)C</li>
+    <li><b>Distributive</b>: A(B + C) = AB + AC</li>
+   </ul>
+   <h4>DeMorgan's theorems <span class="star">★</span></h4>
+   <div class="sum"><span class="ov">A·B</span> = <span class="ov">A</span> + <span class="ov">B</span>    (NAND = negative-OR)
+<span class="ov">A + B</span> = <span class="ov">A</span> · <span class="ov">B</span>    (NOR  = negative-AND)</div>
+   <div class="ur"><b>Yaad karne ka tareeqa</b>"Bar todo, sign badlo": lambi bar ko tod do, aur neeche ka · ko + bana do (ya + ko ·).</div>
+  </div>
+ </div>
+ <h4>The 12 rules of Boolean algebra</h4>
+ <div class="rules">
+  <div><b>1</b>A + 0 = A</div><div><b>2</b>A + 1 = 1</div><div><b>3</b>A · 0 = 0</div><div><b>4</b>A · 1 = A</div>
+  <div><b>5</b>A + A = A</div><div><b>6</b>A + <span class="ov">A</span> = 1</div><div><b>7</b>A · A = A</div><div><b>8</b>A · <span class="ov">A</span> = 0</div>
+  <div><b>9</b><span class="ov"><span class="ov">A</span></span> = A</div><div><b>10</b>A + AB = A</div><div><b>11</b>A + <span class="ov">A</span>B = A + B</div><div><b>12</b>(A + B)(A + C) = A + BC</div>
+ </div>
+ <div class="eg" style="background:var(--bg)"><b>Real-life check for rule 10 (A + AB = A)</b>"I go out if it's Sunday, OR if it's Sunday AND sunny." The second part adds nothing: I go out whenever it is Sunday.</div>
+ <h4>Simplification example (worked)</h4>
+ <div class="sum">AB + A(B + C) + B(B + C)
+= AB + AB + AC + BB + BC        distributive law
+= AB + AC + B + BC             rule 5 (AB+AB=AB), rule 7 (BB=B)
+= AB + AC + B                  rule 10 (B + BC = B)
+= B + AC                       rule 10 (B + AB = B)
+5 gates → 2 gates</div>
+
+ <h3>Standard forms: SOP and POS <span class="star">★</span></h3>
+ <div class="cols">
+  <div>
+   <p><span class="term">SOP (Sum of Products)</span>: product terms ORed together, e.g. AB + <span class="ov">A</span>C. Built as AND gates feeding one OR gate (or all NAND).</p>
+   <p><span class="term">POS (Product of Sums)</span>: sum terms ANDed, e.g. (A + B)(<span class="ov">A</span> + C). Built as OR gates feeding one AND (or all NOR).</p>
+   <p><b>Standard</b> (canonical) form: every term contains <b>every variable</b>. To make a term standard, multiply by (X + <span class="ov">X</span>) for a missing variable X (in SOP), or add X<span class="ov">X</span> (in POS).</p>
+   <div class="sum">AB in 3 variables = AB(C + C̄) = ABC + ABC̄</div>
+  </div>
+  <div>
+   <p>A <span class="term">minterm</span> is a standard product term that is 1 for exactly one input row. A <span class="term">maxterm</span> is a standard sum term that is 0 for exactly one row.</p>
+   <div class="scroll"><table>
+    <thead><tr><th>A B C</th><th>#</th><th>Minterm (m)</th><th>Maxterm (M)</th></tr></thead>
+    <tbody class="mono" id="mmtable"></tbody></table></div>
+   <p style="font-size:15px">Rule: a minterm uses the variable as-is where the bit is 1 and complemented where it is 0. A maxterm does the opposite. Σm(1,3,5) is SOP; the POS of the same function is ΠM of all the <b>other</b> row numbers.</p>
+  </div>
+ </div>
+ <div class="ur"><b>Asaan zabaan mein</b>Truth table se SOP banana: jin rows mein output 1 hai, unke minterms likho aur + se jod do. POS banana: jin rows mein output 0 hai, unke maxterms likho aur · se jod do.</div>
+</div></section>
+
+<style>
+.km{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:20px;align-items:start}
+.kgrid{display:grid;gap:4px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.kgrid .h{color:#dfe7ff;font-size:14px;display:flex;align-items:center;justify-content:center;min-height:30px}
+.kgrid button{width:56px;height:56px;border-radius:8px;border:2px solid #9fb4ff;background:#fff;color:#15203a;font:700 20px ui-monospace,monospace;cursor:pointer;position:relative}
+.kgrid button small{position:absolute;left:4px;top:2px;font:500 10px Inter,sans-serif;color:#7a86a3}
+.kgrid button.g{box-shadow:inset 0 0 0 4px var(--gc)}
+.kres{background:#fff;color:#15203a;border-radius:12px;padding:14px 16px}
+.kres .expr{font-family:Outfit,sans-serif;font-size:clamp(20px,3vw,28px);font-weight:700;color:#1d47c9;overflow-wrap:anywhere}
+.kres li{margin:.3em 0}
+.chip{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.kmapstatic{display:inline-grid;grid-template-columns:repeat(5,auto);border-collapse:collapse;font-family:ui-monospace,monospace;font-size:15px;margin:8px 0}
+.kmapstatic div{border:1px solid var(--line);padding:6px 10px;text-align:center;min-width:44px}
+.kmapstatic .hd{background:var(--soft);font-weight:600}
+@media(max-width:760px){.km{grid-template-columns:minmax(0,1fr)}.kgrid button{width:48px;height:48px}}
+</style>
+<section class="band" id="kmap"><div class="wrap">
+ <h2>7. Karnaugh maps (K-maps) and Quine-McCluskey <span class="star">★ Most important</span> <span style="font-size:16px;color:var(--mut)">Lectures 10–12</span></h2>
+ <div class="cols">
+  <div>
+   <p>A <span class="term">Karnaugh map</span> is a picture of the truth table that makes simplification easy. Each <b>cell</b> is one row of the truth table (one minterm). 3 variables = 8 cells, 4 variables = 16 cells.</p>
+   <p>The rows and columns are in <b>Gray code order: 00, 01, 11, 10</b>, so neighbouring cells differ in only <b>one</b> variable. Cells on the left and right edges are also neighbours (the map "wraps around"), and so are the top and bottom rows.</p>
+  </div>
+  <div>
+   <h4 style="margin-top:0">4-variable map layout (cell numbers)</h4>
+   <div class="kmapstatic" aria-label="4-variable K-map numbering">
+    <div class="hd">AB\CD</div><div class="hd">00</div><div class="hd">01</div><div class="hd">11</div><div class="hd">10</div>
+    <div class="hd">00</div><div>0</div><div>1</div><div>3</div><div>2</div>
+    <div class="hd">01</div><div>4</div><div>5</div><div>7</div><div>6</div>
+    <div class="hd">11</div><div>12</div><div>13</div><div>15</div><div>14</div>
+    <div class="hd">10</div><div>8</div><div>9</div><div>11</div><div>10</div>
+   </div>
+   <p style="font-size:15px">Note the order 0,1,3,2 and rows 0,4,12,8. This is the most common exam mistake.</p>
+  </div>
+ </div>
+ <h3>Grouping rules (SOP)</h3>
+ <ol>
+  <li>Put a 1 in each cell where the output is 1.</li>
+  <li>Group <b>adjacent</b> 1s in rectangles of size <b>1, 2, 4, 8 or 16</b> (powers of 2 only). No diagonal groups.</li>
+  <li>Make each group <b>as big as possible</b>, and use <b>as few groups as possible</b>. Groups may overlap; edges wrap around.</li>
+  <li>Every 1 must be in at least one group.</li>
+  <li>For each group, write the product term using only the variables that <b>do not change</b> inside the group. A group of 2 removes 1 variable, 4 removes 2, 8 removes 3.</li>
+ </ol>
+ <div class="cols">
+  <div>
+   <p><b>Don't care (X)</b>: an input that can never happen (e.g. BCD 1010–1111). Treat an X as 1 <i>if it makes a group bigger</i>, otherwise ignore it.</p>
+   <p><b>POS with a K-map</b>: group the <b>0s</b> instead, and write a sum term for each group (variable that is 1 → complemented, 0 → as-is).</p>
+   <p><b>Mapping a non-standard SOP</b>: a term like B̄C in 3 variables covers every cell where B=0 and C=1 (cells 1 and 5).</p>
+  </div>
+  <div class="ur" style="margin-top:0"><b>Asaan zabaan mein</b>K-map ek jigsaw hai: 1s ke sab se bade gol (1, 2, 4, 8) banao. Jo letter group ke andar badal raha ho, woh hata do; jo nahi badalta, woh likh lo. Kinare (edges) aapas mein jude hote hain.</div>
+ </div>
+ <p><b>5-variable K-map</b>: two 4-variable maps side by side (A = 0 and A = 1); cells in the same position in both maps are also neighbours. <b>Lecture 11 application</b>: a BCD-to-7-segment decoder, where each segment (a to g) gets its own K-map using don't cares for 1010–1111.</p>
+
+ <div class="tool" id="kmaptool">
+  <h3>K-map solver</h3>
+  <p>Tap a cell to cycle 0 → 1 → X (don't care). The solver finds the simplest SOP, colours each group, and lists which cells each term covers. Use it to check your homework.</p>
+  <div class="row" style="margin-bottom:12px">
+   <label for="kvars">Variables<select id="kvars"><option value="2">2 (A, B)</option><option value="3">3 (A, B, C)</option><option value="4" selected>4 (A, B, C, D)</option></select></label>
+   <label for="kmins">Or type minterms (e.g. 0,2,5,7)<input id="kmins" placeholder="1,3,5,7,11,13" style="width:14em"></label>
+   <label for="kdc">Don't cares<input id="kdc" placeholder="10,11" style="width:8em"></label>
+   <button class="btn" id="kload" type="button">Load</button>
+   <button class="btn ghost" id="kclear" type="button">Clear</button>
+  </div>
+  <div class="km">
+   <div class="kgrid" id="kgrid"></div>
+   <div class="kres" id="kres" aria-live="polite"></div>
+  </div>
+ </div>
+
+ <h3>Quine-McCluskey method (tabular method)</h3>
+ <p>K-maps become hard for 5 or more variables, and people may miss the best groups. <span class="term">Quine-McCluskey</span> is a step-by-step table method (good for computers):</p>
+ <ol>
+  <li>List the minterms in binary and <b>group them by the number of 1s</b> they contain.</li>
+  <li>Compare each term with every term in the <b>next</b> group. If they differ in exactly <b>one</b> bit, combine them, put a dash (–) in that position, and tick both as "used".</li>
+  <li>Repeat with the new terms until nothing more combines. Unticked terms are <span class="term">prime implicants</span>.</li>
+  <li>Make a <b>prime implicant table</b>; pick the essential ones (the only one covering some minterm), then cover the rest with as few as possible.</li>
+ </ol>
+ <div class="eg"><b>Lecture 12–13 example: odd-prime number detector</b>A 5-bit input (0–31) gives 1 for odd primes. The handout uses F = Σ(1, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31). Note: the handout includes 1 in the list even though 1 is not strictly a prime number. Group by number of 1s: {1}, {3, 5, 17}, {7, 11, 13, 19}, {23, 29}, {31}, and then combine step by step. (The earlier version in the handout worked on 0–9 with a 4-variable K-map.)</div>
+</div></section>
+
+<style>
+.blk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin:12px 0}
+.blk>div{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg)}
+.blk h4{margin-top:0;color:var(--blue)}
+</style>
+<section class="band" id="adders" style="background:var(--soft)"><div class="wrap">
+ <h2>8. Combinational circuits: comparator, parity, adders, ALU <span class="star">★ Most important</span> <span style="font-size:16px;color:var(--mut)">Lectures 12–16</span></h2>
+ <p>A <span class="term">combinational circuit</span>'s output depends <b>only on the present inputs</b> (no memory). <b>Design steps</b>: (1) write the function/truth table, (2) write the SOP or POS expression, (3) simplify with a K-map or Boolean algebra, (4) draw the circuit with gates. <span class="term">Active-high</span> means a signal does its job when it is 1; <span class="term">active-low</span> (shown with a bubble or bar) means when it is 0.</p>
+ <div class="blk">
+  <div><h4>Comparator (L12, L16)</h4>
+   <p>Compares two numbers A and B and makes one of three outputs 1: <b>A&gt;B</b>, <b>A=B</b> or <b>A&lt;B</b>. A 2-bit comparator has 4 inputs (A1 A0 B1 B0), so 3 four-variable K-maps.</p>
+   <p>1-bit equality is an <b>XNOR</b>. A=B for 2 bits: (A1 ⊙ B1)·(A0 ⊙ B0). MSI chip: <b>74HC85</b> 4-bit magnitude comparator; chips can be cascaded for 8 bits.</p></div>
+  <div><h4>Odd-parity generator (L14)</h4>
+   <p>For 4 data bits D3–D0, the parity bit P makes the total number of 1s odd: P = 1 when the data has an even number of 1s. The K-map has no adjacent 1s (a checkerboard), so it cannot be simplified by grouping. Using XOR/XNOR:</p>
+   <div class="sum" style="background:var(--soft)">P = <span class="ov">D3 ⊕ D2 ⊕ D1 ⊕ D0</span></div>
+   <p>The receiver recomputes parity over all 5 bits to detect an error.</p></div>
+  <div><h4>Half adder and full adder (L14)</h4>
+   <p><b>Half adder</b>: adds 2 bits. Sum = A ⊕ B, Carry = AB. (1 XOR + 1 AND)</p>
+   <p><b>Full adder</b>: adds 2 bits <b>plus a carry-in</b>. Sum = A ⊕ B ⊕ C<sub>in</sub>, C<sub>out</sub> = AB + C<sub>in</sub>(A ⊕ B). Made from <b>2 half adders + 1 OR gate</b>.</p>
+   <div class="ur" style="margin:8px 0 0"><b>Misaal</b>Half adder sirf do number jodta hai. Full adder pichhle column ka "haath ka" (carry) bhi jodta hai, jaise school mein jama karte the.</div></div>
+  <div><h4>Parallel adder and carry look-ahead (L14–16)</h4>
+   <p>n full adders in a chain add n-bit numbers. Each carry must wait for the one before it: <span class="term">ripple carry</span> is slow. <b>74LS283</b> = 4-bit parallel adder.</p>
+   <p><span class="term">Look-ahead carry</span>: compute every carry directly from the inputs. <b>Generate</b> G = AB (a carry is made here), <b>Propagate</b> P = A ⊕ B (an incoming carry passes through). C<sub>out</sub> = G + P·C<sub>in</sub>, e.g. C2 = G1 + P1G0 + P1P0C0. More gates, much faster.</p></div>
+  <div><h4>BCD adder (L15)</h4>
+   <p>Two 4-bit adders. The first adds the BCD digits. An <b>invalid-BCD detector</b> checks if the sum &gt; 9 or a carry came out: <b>C<sub>out</sub> + S3S2 + S3S1</b>. If yes, the second adder <b>adds 6 (0110)</b>; otherwise it adds 0.</p></div>
+  <div><h4>Adder/subtracter and ALU (L15–16)</h4>
+   <p><b>Subtraction</b> A − B = A + 2's complement of B: pass B through XOR gates (controlled by a SUB line that inverts B when 1) and set C<sub>in</sub> = 1 (adds the +1).</p>
+   <p><span class="term">ALU</span> (Arithmetic Logic Unit) does arithmetic (add, subtract) and logic (AND, OR, XOR) chosen by <b>select inputs</b>. 4-bit ALU chips: <b>74XX181, 74XX381</b> (74XX382 with ripple carry). A <b>16-bit ALU</b> = four 4-bit ALUs + a <b>74XX182</b> look-ahead carry generator (group-carry look-ahead).</p></div>
+ </div>
+</div></section>
+
+<style>
+.msigrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.lamp{display:inline-flex;align-items:center;justify-content:center;min-width:58px;height:44px;margin:3px;border-radius:8px;background:#e6eaf3;color:#5a6580;font:600 14px ui-monospace,monospace}
+.lamp.on{background:#ffe14d;color:#2a2300;box-shadow:0 0 0 3px #fff}
+.tool .bits{display:flex;gap:8px;flex-wrap:wrap}
+.tool .bits button{min-width:70px;min-height:48px;border-radius:10px;border:2px solid #fff;background:transparent;color:#fff;font:600 16px Outfit,sans-serif;cursor:pointer}
+.tool .bits button[aria-pressed=true]{background:#ffe14d;color:#2a2300;border-color:#ffe14d}
+@media(max-width:760px){.msigrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="msi"><div class="wrap">
+ <h2>9. Decoders, encoders and multiplexers <span class="star">★ Most important</span> <span style="font-size:16px;color:var(--mut)">Lectures 16–18</span></h2>
+ <p><span class="term">MSI</span> (Medium Scale Integration) chips hold ready-made functional circuits, so you do not need to build them from single gates.</p>
+ <div class="blk">
+  <div><h4>Decoder</h4>
+   <p>Takes an n-bit code and turns on <b>exactly one</b> of its 2ⁿ outputs. A 2-to-4 decoder has 2 inputs and 4 outputs; a <b>3-to-8</b> decoder has 3 inputs and 8 outputs.</p>
+   <ul style="font-size:15px">
+    <li><b>74XX138</b> 3-to-8 decoder: outputs are <b>active-low</b>; 3 enable inputs: G1 (active-high), <span class="ov">G2A</span>, <span class="ov">G2B</span> (active-low). Two 138s make a 4-to-16 decoder.</li>
+    <li><b>74LS139</b> dual 2-to-4 decoder · <b>74LS42</b> BCD-to-decimal decoder · <b>74LS47</b> BCD-to-7-segment decoder/driver.</li>
+    <li>A decoder + OR gate (or NAND for active-low) can implement any SOP expression: each output is a minterm.</li>
+   </ul>
+   <p class="eg" style="margin:8px 0 0"><b>Real-life example</b>A lift's floor display, or a hotel switchboard where a room number lights exactly one bulb.</p></div>
+  <div><h4>Encoder</h4>
+   <p>The opposite of a decoder: one active input out of many → its binary code. A <b>decimal-to-BCD encoder</b> turns a key press (0–9) into 4 bits.</p>
+   <p>A <span class="term">priority encoder</span> gives the code of the <b>highest-numbered</b> active input if several are pressed together. Chips: <b>74LS147</b> decimal-to-BCD priority encoder, <b>74XX148</b> 8-to-3 priority encoder (cascadable).</p>
+   <p class="eg" style="margin:8px 0 0"><b>Real-life example</b>A calculator keypad: press 7 and the encoder sends 0111.</p></div>
+  <div><h4>Multiplexer (MUX), data selector</h4>
+   <p>Many inputs, <b>one output</b>. The <b>select lines</b> choose which input goes to the output. 2ⁿ inputs need n select lines (4-to-1 needs 2, 8-to-1 needs 3).</p>
+   <div class="sum" style="background:var(--soft)">4-to-1: Y = D0·S̄1S̄0 + D1·S̄1S0 + D2·S1S̄0 + D3·S1S0</div>
+   <p style="font-size:15px">Chips: <b>74X157</b> quad 2-input MUX (2-input 4-bit), <b>74XX153</b> dual 4-input, <b>74X151</b> 8-input. Uses: sharing one wire for many signals, <b>parallel-to-serial conversion</b>, implementing a function (connect inputs to 0/1 by the truth table), multiplexed displays.</p>
+   <p class="eg" style="margin:8px 0 0"><b>Real-life example</b>A TV remote's channel selector: many channels, one screen.</p>
+   <div class="ur" style="margin:8px 0 0"><b>Asaan zabaan mein</b>MUX = bohat se raste, ek manzil (select batata hai kaun sa rasta). Decoder = code do, sirf ek bulb jale. Encoder = ulta: jo button dabaya, uska code bana do.</div></div>
+ </div>
+ <div class="tool" id="msitool">
+  <h3>Try it: one set of select lines, two devices</h3>
+  <p>Set S1 and S0. See which input the 4-to-1 MUX picks, and which output of a 2-to-4 decoder turns on for the same code.</p>
+  <div class="bits"><button type="button" id="ms1" aria-pressed="false">S1 = 0</button><button type="button" id="ms0" aria-pressed="false">S0 = 0</button></div>
+  <div class="msigrid" style="margin-top:14px">
+   <div class="panel" style="margin:0"><b>4-to-1 MUX</b> inputs D0=0, D1=1, D2=1, D3=0<div id="muxv" style="margin-top:6px"></div></div>
+   <div class="panel" style="margin:0"><b>2-to-4 decoder</b> (active-high)<div id="decv" style="margin-top:6px"></div></div>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.qz{display:grid;gap:12px;margin:14px 0}
+.q{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.q p{margin:0 0 8px;font-weight:600}
+.q .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px}
+.q button{min-height:44px;text-align:left;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
+.q button:hover{border-color:var(--blue)}
+.q button.right{background:color-mix(in srgb,var(--ok) 18%,var(--bg));border-color:var(--ok)}
+.q button.wrong{background:color-mix(in srgb,var(--bad) 15%,var(--bg));border-color:var(--bad)}
+.q .why{font-size:14.5px;color:var(--mut);margin-top:8px}
+.score{position:sticky;bottom:12px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--field);color:#fff;border-radius:12px;padding:10px 16px;font-family:Outfit,sans-serif;font-size:18px;z-index:3}
+.score .btn{background:#ffe14d;color:#2a2300;border-color:#ffe14d}
+.qf{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.qf button{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--blue);background:transparent;color:var(--blue);cursor:pointer;font-weight:600}
+.qf button[aria-pressed=true]{background:var(--blue);color:var(--bg)}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.tips div{background:var(--soft);border-radius:12px;padding:12px 14px}
+.tips b{display:block;font-family:Outfit,sans-serif;font-size:17px}
+</style>
+<section class="band" id="practice" style="background:var(--bg)"><div class="wrap">
+ <h2>10. Mock paper and practice</h2>
+<style>
+.mock{background:var(--field);color:#fff;border-radius:16px;padding:20px;margin:16px 0 28px}
+.mock h3{color:#fff;margin-top:0}.mock>p{color:#dfe7ff}
+.mock .btn{background:#ffe14d;color:#2a2300;border-color:#ffe14d}.mock .btn.ghost{background:transparent;color:#fff;border-color:#fff}
+.mock .paper{background:var(--bg);color:var(--ink);border-radius:12px;padding:16px;margin-top:14px}
+.mock .paper h4{margin:1em 0 .4em}
+.mres{font-family:Outfit,sans-serif;font-size:24px;font-weight:700;color:var(--blue);margin:10px 0}
+</style>
+ <div class="mock" id="mock">
+  <h3>Mock paper: same pattern as your exam</h3>
+  <p>27 MCQs, 3 short questions and 3 long questions, picked at random from this guide. Answer all the MCQs, then press <b>Submit MCQs</b> to see your score. Write the short and long answers on paper first, then open the model answer. Press <b>New paper</b> for a different set.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn" id="mnew" type="button">New paper</button><button class="btn ghost" id="msub" type="button">Submit MCQs</button></div>
+  <div class="paper" id="mpaper"></div>
+ </div>
+<div>
+ <h3>Topic-wise MCQ practice</h3>
+ <p>Tap an option. Green means right, and the reason appears below. Filter by topic to drill a weak area.</p>
+ <div class="qf" id="qfilter"></div>
+ <div class="qz" id="quiz"></div>
+ <div class="score"><span id="scoretxt">Score: 0 / 0</span><button class="btn" id="qreset" type="button">Reset quiz</button></div>
+</div>
+
+ <h3>Numericals (try first, then open the answer)</h3>
+ <div class="cols" id="numqa"></div>
+
+ <h3>Short questions</h3>
+ <div id="shortqa"></div>
+
+ <h3>Long questions: how to structure your answer</h3>
+ <div id="longqa"></div>
+
+ <h3>Exam-day tips</h3>
+ <div class="tips">
+  <div><b>Always show working</b>Name the method ("repeated division by 2", "sum of weights") and write the base as a subscript.</div>
+  <div><b>K-map order</b>Label the map 00, 01, 11, 10. Check edges and corners for wrap-around groups.</div>
+  <div><b>Truth tables</b>For n inputs write 2ⁿ rows in binary counting order, 000 to 111.</div>
+  <div><b>Design questions</b>Truth table → expression → K-map → circuit. Write each step with a heading.</div>
+  <div><b>Chip numbers</b>Know 7400 (NAND), 7402 (NOR), 7404 (NOT), 7486 (XOR), 74LS283 (adder), 74HC85 (comparator), 74XX138 (3-to-8 decoder), 74LS147/74XX148 (priority encoders), 74X151 (8-to-1 MUX).</div>
+ </div>
+ <p style="font-size:14px;color:var(--mut);margin-top:24px">Based on the CS302 Digital Logic Design handouts, Lectures 1–18 (Weeks 1–6). The 2's complement shortcut is standard textbook material added because the handouts don't spell it out.</p>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const D='0123456789ABCDEF';
+const sub=n=>String(n).split('').map(c=>'₀₁₂₃₄₅₆₇₈₉'['0123456789'.indexOf(c)]).join('');
+const sup=n=>String(n).split('').map(c=>c==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'['0123456789'.indexOf(c)]).join('');
+const pressBtn=(b,v,label)=>{b.setAttribute('aria-pressed',v?'true':'false');b.textContent=label+' = '+(v?1:0);};
+
+/* ---------- converter ---------- */
+function intFromDec(n,b){
+ if(n===0)return{res:'0',html:'<p>0 is 0 in every base.</p>'};
+ const rows=[];let q=n;while(q>0){rows.push([q,Math.floor(q/b),q%b]);q=Math.floor(q/b);}
+ const res=rows.map(r=>D[r[2]]).reverse().join('');
+ return{res,html:`<p><b>Integer part: repeated division by ${b}</b> (read remainders bottom to top)</p><table><thead><tr><th>Divide</th><th>Quotient</th><th>Remainder</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]} ÷ ${b}</td><td>${r[1]}</td><td>${D[r[2]]}${r[2]>9?' ('+r[2]+')':''}</td></tr>`).join('')}</tbody></table>`};
+}
+function fracFromDec(f,b){
+ const rows=[];let x=f,i=0;
+ while(x>0&&i<10){const p=x*b;const d=Math.floor(p+1e-9);rows.push([x,p,d]);x=p-d;if(x<1e-9)x=0;i++;}
+ const res=rows.map(r=>D[r[2]]).join('');
+ return{res,more:x>0,html:`<p><b>Fraction part: repeated multiplication by ${b}</b> (read the whole-number parts top to bottom)</p><table><thead><tr><th>Multiply</th><th>Result</th><th>Digit</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${+r[0].toFixed(6)} × ${b}</td><td>${+r[1].toFixed(6)}</td><td>${D[r[2]]}</td></tr>`).join('')}</tbody></table>${x>0?'<p>(Stopped after 10 digits: this fraction does not end in this base.)</p>':''}`};
+}
+function toDec(ip,fp,b){
+ const terms=[],vals=[];
+ ip.split('').forEach((c,i)=>{const p=ip.length-1-i;const v=D.indexOf(c)*b**p;if(D.indexOf(c)){terms.push(`${c}×${b}${sup(p)}`);vals.push(v);}});
+ fp.split('').forEach((c,i)=>{const p=-(i+1);const v=D.indexOf(c)*b**p;if(D.indexOf(c)){terms.push(`${c}×${b}${sup(p)}`);vals.push(v);}});
+ const tot=vals.reduce((a,v)=>a+v,0);
+ const r=+tot.toFixed(10);
+ return{res:String(r),html:`<p><b>Sum of weights</b> (only non-zero digits shown)</p><p class="mono" style="overflow-wrap:anywhere">= ${terms.join(' + ')||'0'}<br>= ${vals.map(v=>+v.toFixed(10)).join(' + ')||'0'}<br>= <b>${r}</b></p>`};
+}
+function groupConv(ip,fp,f,t){
+ const g=(f===2?t:f)===8?3:4;
+ if(f===2){
+  const pi=ip.padStart(Math.ceil(ip.length/g)*g,'0');const pf=fp.padEnd(Math.ceil(fp.length/g)*g,'0');
+  const gi=pi.match(new RegExp('.{'+g+'}','g'))||[];const gf=pf?pf.match(new RegExp('.{'+g+'}','g')):[];
+  const ri=gi.map(x=>D[parseInt(x,2)]).join('').replace(/^0+(?=.)/,'');const rf=gf.map(x=>D[parseInt(x,2)]).join('');
+  return{res:ri+(rf?'.'+rf:''),html:`<p><b>Shortcut:</b> group bits in ${g}s ${fp?'outward from the point (add 0s at both ends)':'from the right'}, then replace each group by one digit.</p><p class="mono">${gi.join(' ')}${gf.length?' . '+gf.join(' '):''}<br>${gi.map(x=>D[parseInt(x,2)].padStart(g,' ')).join(' ')}${gf.length?' . '+gf.map(x=>D[parseInt(x,2)].padStart(g,' ')).join(' '):''}</p>`};
+ }
+ const bi=ip.split('').map(c=>D.indexOf(c).toString(2).padStart(g,'0'));const bf=fp.split('').map(c=>D.indexOf(c).toString(2).padStart(g,'0'));
+ let ri=bi.join('').replace(/^0+(?=.)/,'');let rf=bf.join('').replace(/0+$/,'');
+ return{res:ri+(rf?'.'+rf:''),html:`<p><b>Shortcut:</b> replace each digit by ${g} bits.</p><p class="mono">${ip.split('').map((c,i)=>`${c}→${bi[i]}`).join('  ')}${fp?' . '+fp.split('').map((c,i)=>`${c}→${bf[i]}`).join('  '):''}</p>`};
+}
+function convert(){
+ const raw=$('cvn').value.trim().toUpperCase();const f=+$('cvf').value,t=+$('cvt').value;const out=$('cvout');
+ if(!raw){out.innerHTML='<p class="err">Type a number first.</p>';return;}
+ if(!/^[0-9A-F]*\.?[0-9A-F]*$/.test(raw)||raw==='.'){out.innerHTML='<p class="err">Use digits, A–F and at most one point.</p>';return;}
+ const bad=raw.replace('.','').split('').find(c=>D.indexOf(c)>=f);
+ if(bad!==undefined){out.innerHTML=`<p class="err">"${esc(bad)}" is not a valid digit in base ${f}. Base ${f} uses ${esc(D.slice(0,f).split('').join(', '))}.</p>`;return;}
+ let [ip,fp='']=raw.split('.');ip=ip.replace(/^0+(?=.)/,'')||'0';fp=fp.replace(/0+$/,'');
+ if(ip.length>14){out.innerHTML='<p class="err">Please use a shorter number.</p>';return;}
+ let res,html='';
+ if(f===t){res=ip+(fp?'.'+fp:'');html='<p>Same base, nothing to convert.</p>';}
+ else if(f===10){const n=parseInt(ip,10);const a=intFromDec(n,t);res=a.res;html=a.html;if(fp){const b=fracFromDec(parseFloat('0.'+fp),t);res+='.'+b.res;html+=b.html;}}
+ else if(t===10){const a=toDec(ip,fp,f);res=a.res;html=a.html;}
+ else if(f===2||t===2){const a=groupConv(ip,fp,f,t);res=a.res;html=a.html;}
+ else{const a=groupConv(ip,fp,f,2);const [bi,bf='']=a.res.split('.');const b=groupConv(bi,bf,2,t);res=b.res;html=`<p><b>Octal ↔ hex goes through binary.</b></p>${a.html}<p>Binary: ${a.res}</p>${b.html}`;}
+ out.innerHTML=`<p class="big">${esc(raw)}${sub(f)} = ${esc(res)}${sub(t)}</p>${html}`;
+}
+$('cvgo').addEventListener('click',convert);$('cvn').addEventListener('keydown',e=>{if(e.key==='Enter')convert();});
+$('cvf').addEventListener('change',convert);$('cvt').addEventListener('change',convert);convert();
+
+/* ---------- codes ---------- */
+function codes(){
+ const n=Math.floor(Number($('cdn').value));const o=$('cdout');
+ if(!(n>=0&&n<=9999)){o.innerHTML='<p class="err">Enter a whole number from 0 to 9999.</p>';return;}
+ const ds=String(n).split('').map(Number);const bin=n.toString(2);const gray=(n^(n>>1)).toString(2);
+ const tc=n<=128&&n>0?((256-n)&255).toString(2).padStart(8,'0'):null;
+ const rows=[['Binary',bin],['Octal',n.toString(8)],['Hexadecimal',n.toString(16).toUpperCase()],['BCD (8421)',ds.map(d=>d.toString(2).padStart(4,'0')).join(' ')],['Excess-3',ds.map(d=>(d+3).toString(2).padStart(4,'0')).join(' ')],['Gray code',gray],['Even parity bit for the binary',String(bin.split('').filter(c=>c==='1').length%2)],['Odd parity bit for the binary',String(1-bin.split('').filter(c=>c==='1').length%2)],['−'+n+' in 8-bit 2\'s complement',tc||'out of range (only 1–128)']];
+ o.innerHTML=`<table><tbody>${rows.map(r=>`<tr><th>${esc(r[0])}</th><td class="mono">${esc(r[1])}</td></tr>`).join('')}</tbody></table>`;
+}
+$('cdn').addEventListener('input',codes);codes();
+
+/* ---------- gates ---------- */
+const G=[
+ {n:'AND',f:(a,b)=>a&b,e:'X = A·B',w:'1 only when <b>all</b> inputs are 1.',ic:'7408',t:'and'},
+ {n:'OR',f:(a,b)=>a|b,e:'X = A + B',w:'1 when <b>any</b> input is 1.',ic:'7432',t:'or'},
+ {n:'NOT (inverter)',f:a=>1-a,e:'X = Ā',w:'Output is the opposite of the input. One input only.',ic:'7404',t:'not',one:1},
+ {n:'NAND',f:(a,b)=>1-(a&b),e:'X = <span class="ov">A·B</span>',w:'AND then NOT: 0 only when all inputs are 1. Universal gate.',ic:'7400',t:'and',bub:1},
+ {n:'NOR',f:(a,b)=>1-(a|b),e:'X = <span class="ov">A + B</span>',w:'OR then NOT: 1 only when all inputs are 0. Universal gate.',ic:'7402',t:'or',bub:1},
+ {n:'XOR (exclusive-OR)',f:(a,b)=>a^b,e:'X = A ⊕ B = AB̄ + ĀB',w:'1 when the inputs are <b>different</b>.',ic:'7486',t:'xor'},
+ {n:'XNOR (exclusive-NOR)',f:(a,b)=>1-(a^b),e:'X = <span class="ov">A ⊕ B</span> = AB + ĀB̄',w:'1 when the inputs are the <b>same</b> (equality detector).',ic:'74XX266',t:'xor',bub:1}
+];
+function gsvg(g){
+ const s='stroke="currentColor" stroke-width="2.5" fill="none"';let body='',tip=105,ins='';
+ if(g.t==='and'){body=`<path d="M50 10 H80 A25 25 0 0 1 80 60 H50 Z" ${s} fill="var(--soft)"/>`;tip=105;}
+ if(g.t==='or'||g.t==='xor'){body=`<path d="M45 10 Q65 35 45 60 Q95 60 115 35 Q95 10 45 10 Z" ${s} fill="var(--soft)"/>`;tip=115;if(g.t==='xor')body+=`<path d="M36 10 Q56 35 36 60" ${s}/>`;}
+ if(g.t==='not'){body=`<path d="M50 12 L50 58 L98 35 Z" ${s} fill="var(--soft)"/>`;tip=98;}
+ const bub=g.bub||g.t==='not';
+ if(bub){body+=`<circle cx="${tip+6}" cy="35" r="6" ${s} fill="var(--bg)"/>`;tip+=12;}
+ const x0=g.t==='or'||g.t==='xor'?52:50;
+ ins=g.one?`<line x1="8" y1="35" x2="50" y2="35" ${s}/><text x="2" y="30" font-size="14" fill="currentColor">A</text>`:`<line x1="8" y1="22" x2="${x0}" y2="22" ${s}/><line x1="8" y1="48" x2="${x0}" y2="48" ${s}/><text x="2" y="18" font-size="14" fill="currentColor">A</text><text x="2" y="44" font-size="14" fill="currentColor">B</text>`;
+ return `<svg viewBox="0 0 170 70" role="img" aria-label="${g.n} gate symbol" style="color:var(--blue)">${ins}${body}<line x1="${tip}" y1="35" x2="150" y2="35" ${s}/><text x="154" y="40" font-size="14" fill="currentColor">X</text></svg>`;
+}
+$('gatecards').innerHTML=G.map(g=>{
+ const rows=g.one?[[0],[1]]:[[0,0],[0,1],[1,0],[1,1]];
+ return `<div class="gate"><h4>${g.n}</h4>${gsvg(g)}<p class="mono" style="font-weight:600">${g.e}</p><p>${g.w}</p><table><thead><tr>${g.one?'<th>A</th>':'<th>A</th><th>B</th>'}<th>X</th></tr></thead><tbody class="mono">${rows.map(r=>`<tr>${r.map(v=>`<td>${v}</td>`).join('')}<td><b>${g.f(...r)}</b></td></tr>`).join('')}</tbody></table><p style="font-size:14px;color:var(--mut)">IC: ${g.ic}</p></div>`;}).join('');
+let ga=0,gb=0;
+function gdraw(){pressBtn($('ga'),ga,'A');pressBtn($('gb'),gb,'B');$('gouts').innerHTML=G.map(g=>{const v=g.one?g.f(ga):g.f(ga,gb);return `<div class="${v?'on':'off'}">${g.n.split(' ')[0]}${g.one?' A':''}<b>${v}</b></div>`;}).join('');}
+$('ga').addEventListener('click',()=>{ga^=1;gdraw();});$('gb').addEventListener('click',()=>{gb^=1;gdraw();});gdraw();
+
+/* ---------- logic levels ---------- */
+const LV=[['TTL 5 V',5,2.0,0.8,2.4,0.4],['CMOS 5 V',5,3.5,1.5,4.4,0.33],['CMOS 3.3 V',3.3,2.0,0.8,2.4,0.4]];
+$('levels').innerHTML=LV.map(l=>{const [nm,V,vih,vil,voh,vol]=l;const pct=v=>(1-v/V)*100;
+ return `<div><h4>${nm}</h4><div class="lvbar"><div style="top:0;height:${pct(vih)}%;background:#cfe9d9;color:#0b4a2a">Input HIGH (1)<br>${vih}–${V} V</div><div style="top:${pct(vih)}%;height:${pct(vil)-pct(vih)}%;background:#f6d6d3;color:#6e1a14">Not allowed<br>${vil}–${vih} V</div><div style="top:${pct(vil)}%;bottom:0;background:#dfe6f6;color:#15203a">Input LOW (0)<br>0–${vil} V</div></div><p style="font-size:14px;margin:.5em 0 0">Outputs guarantee: HIGH ≥ <b>${voh} V</b>, LOW ≤ <b>${vol} V</b><br>V<sub>NH</sub> = ${+(voh-vih).toFixed(2)} V, V<sub>NL</sub> = ${+(vil-vol).toFixed(2)} V</p></div>`;}).join('');
+
+/* ---------- minterm table ---------- */
+const nm3=['A','B','C'];
+$('mmtable').innerHTML=[...Array(8)].map((_,i)=>{const b=i.toString(2).padStart(3,'0').split('').map(Number);
+ const mt=b.map((v,k)=>v?nm3[k]:`<span class="ov">${nm3[k]}</span>`).join('');const Mx='('+b.map((v,k)=>v?`<span class="ov">${nm3[k]}</span>`:nm3[k]).join(' + ')+')';
+ return `<tr><td>${b.join(' ')}</td><td>${i}</td><td>m${i} = ${mt}</td><td>M${i} = ${Mx}</td></tr>`;}).join('');
+
+/* ---------- K-map solver ---------- */
+const KC=['#e4572e','#2e86ab','#17a35a','#a23b72','#f18f01','#5f4bb6','#c2185b','#00897b'];
+let kn=4,kv=new Array(16).fill(0);
+const gray=[0,1,3,2];
+function klayout(n){if(n===2)return{r:[0,1],c:[0,1],rl:'A',cl:'B',rb:1,cb:1};if(n===3)return{r:[0,1],c:gray,rl:'A',cl:'BC',rb:1,cb:2};return{r:gray,c:gray,rl:'AB',cl:'CD',rb:2,cb:2};}
+function qm(n,ones,dcs){
+ if(!ones.length)return[];
+ let terms=[...ones,...dcs].map(m=>({v:m,m:0,ms:[m]}));let primes=[];
+ while(terms.length){const used=new Set(),next=[],seen=new Set();
+  for(let i=0;i<terms.length;i++)for(let j=i+1;j<terms.length;j++){const a=terms[i],b=terms[j];if(a.m!==b.m)continue;const d=a.v^b.v;if(d&&!(d&(d-1))){used.add(i);used.add(j);const v=a.v&~d,m=a.m|d,key=v+'|'+m;if(!seen.has(key)){seen.add(key);next.push({v,m,ms:[...new Set([...a.ms,...b.ms])]});}}}
+  terms.forEach((t,i)=>{if(!used.has(i))primes.push(t);});terms=next;}
+ const pk=new Set();primes=primes.filter(p=>{const k=p.v+'|'+p.m;if(pk.has(k))return false;pk.add(k);return true;});
+ let left=new Set(ones);const chosen=[];
+ ones.forEach(m=>{const cov=primes.filter(p=>p.ms.includes(m));if(cov.length===1&&!chosen.includes(cov[0]))chosen.push(cov[0]);});
+ chosen.forEach(p=>p.ms.forEach(m=>left.delete(m)));chosen.forEach(p=>p.ess=1);
+ while(left.size){let best=null,bs=-1;primes.forEach(p=>{if(chosen.includes(p))return;const s=p.ms.filter(m=>left.has(m)).length;const lit=n-popc(p.m);if(s>bs||(s===bs&&s>0&&lit<n-popc(best.m))){best=p;bs=s;}});if(!best||bs<=0)break;chosen.push(best);best.ms.forEach(m=>left.delete(m));}
+ return chosen;
+}
+function popc(x){let c=0;while(x){c+=x&1;x>>=1;}return c;}
+function termStr(p,n){const names='ABCD'.slice(0,n);let s='';for(let k=0;k<n;k++){const bit=1<<(n-1-k);if(p.m&bit)continue;s+=(p.v&bit)?names[k]:`<span class="ov">${names[k]}</span>`;}return s||'1';}
+function kdraw(){
+ const L=klayout(kn);const size=1<<kn;
+ const ones=[],dcs=[];for(let i=0;i<size;i++){if(kv[i]===1)ones.push(i);if(kv[i]===2)dcs.push(i);}
+ const sol=ones.length===size?[{v:0,m:size-1,ms:ones}]:qm(kn,ones,dcs);
+ const cellG={};sol.forEach((p,gi)=>{for(let i=0;i<size;i++)if((i&~p.m)===(p.v&~p.m)&&(kv[i]>0))(cellG[i]=cellG[i]||[]).push(gi);});
+ const g=$('kgrid');g.style.gridTemplateColumns=`auto repeat(${L.c.length},auto)`;
+ let h=`<div class="h">${L.rl}\\${L.cl}</div>`+L.c.map(c=>`<div class="h">${c.toString(2).padStart(L.cb,'0')}</div>`).join('');
+ L.r.forEach(r=>{h+=`<div class="h">${r.toString(2).padStart(L.rb,'0')}</div>`;L.c.forEach(c=>{const i=(r<<L.cb)|c;const gs=cellG[i]||[];const sh=gs.map((gi,k)=>`inset 0 0 0 ${4*(k+1)}px ${KC[gi%KC.length]}`).join(',');h+=`<button type="button" data-i="${i}" aria-label="cell ${i} value ${['0','1','X'][kv[i]]}" style="${sh?'box-shadow:'+sh:''}"><small>${i}</small>${['0','1','X'][kv[i]]}</button>`;});});
+ g.innerHTML=h;
+ const expr=!ones.length?'0':sol.map(p=>termStr(p,kn)).join(' + ');
+ $('kres').innerHTML=`<p style="margin:0 0 4px;font-size:14px;color:#4c5874">Simplest SOP</p><p class="expr">F = ${expr}</p><p style="font-size:14px;margin:4px 0">Σm(${ones.join(', ')||'none'})${dcs.length?' + d('+dcs.join(', ')+')':''}</p>${ones.length&&ones.length<size?`<ul style="padding-left:1.1em">${sol.map((p,gi)=>`<li><span class="chip" style="background:${KC[gi%KC.length]}"></span><b>${termStr(p,kn)}</b>: group of ${p.ms.length}, cells ${p.ms.slice().sort((a,b)=>a-b).join(', ')}${p.ess?' (essential)':''}</li>`).join('')}</ul>`:''}<p style="font-size:13.5px;color:#4c5874;margin:6px 0 0">Coloured rings show the groups. A cell with two rings is in two groups (overlap is allowed).</p>`;
+}
+$('kgrid').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const i=+b.dataset.i;kv[i]=(kv[i]+1)%3;kdraw();});
+$('kvars').addEventListener('change',()=>{kn=+$('kvars').value;kv=new Array(16).fill(0);kdraw();});
+$('kclear').addEventListener('click',()=>{kv=new Array(16).fill(0);$('kmins').value='';$('kdc').value='';kdraw();});
+$('kload').addEventListener('click',()=>{const size=1<<kn;const p=s=>s.split(/[^0-9]+/).filter(Boolean).map(Number).filter(x=>x<size);kv=new Array(16).fill(0);p($('kmins').value).forEach(m=>kv[m]=1);p($('kdc').value).forEach(m=>kv[m]=2);kdraw();});
+[0,2,5,7,8,10,13,15].forEach(m=>kv[m]=1);kdraw();
+
+/* ---------- MUX / DEMUX / decoder ---------- */
+let s1=0,s0=0;const MD=[0,1,1,0];
+function mdraw(){pressBtn($('ms1'),s1,'S1');pressBtn($('ms0'),s0,'S0');const sel=s1*2+s0;
+ $('muxv').innerHTML=MD.map((v,i)=>`<span class="lamp ${i===sel?'on':''}">D${i}=${v}</span>`).join('')+`<p style="margin:8px 0 0">Select ${s1}${s0} = ${sel} → output Y = D${sel} = <b>${MD[sel]}</b></p>`;
+ $('decv').innerHTML=[0,1,2,3].map(i=>`<span class="lamp ${i===sel?'on':''}">Y${i}=${i===sel?1:0}</span>`).join('');}
+$('ms1').addEventListener('click',()=>{s1^=1;mdraw();});$('ms0').addEventListener('click',()=>{s0^=1;mdraw();});mdraw();
+
+/* ---------- quiz ---------- */
+const Q=[
+['num','What is 1011₂ in decimal?',['9','11','13','10'],1,'8 + 2 + 1 = 11.'],
+['num','25₁₀ in binary is:',['11001','10101','11010','10011'],0,'16 + 8 + 1 = 25.'],
+['num','How many bits does one hexadecimal digit stand for?',['2','3','4','8'],2,'16 = 2⁴.'],
+['num','3F₁₆ in decimal is:',['63','61','48','36'],0,'3×16 + 15 = 63.'],
+['num','The 2\'s complement of 00101101 is:',['11010010','11010011','10101101','00101110'],1,'Flip all bits (11010010) then add 1.'],
+['num','Range of a 4-bit 2\'s complement number is:',['0 to 15','−7 to +7','−8 to +7','−16 to +15'],2,'−2³ to 2³ − 1.'],
+['num','Overflow in 2\'s complement addition happens when:',['A carry comes out of the MSB','Two numbers of the same sign give a result of the opposite sign','The numbers have different signs','The result is zero'],1,'Same-sign inputs, opposite-sign result = overflow.'],
+['num','In IEEE 754 single precision, the exponent has how many bits?',['7','8','11','23'],1,'1 sign + 8 exponent + 23 mantissa = 32.'],
+['num','The exponent bias in 32-bit floating point is:',['127','128','255','1023'],0,'Stored exponent = actual + 127.'],
+['num','0.625₁₀ in binary is:',['0.011','0.101','0.110','0.111'],1,'0.5 + 0.125.'],
+['code','The BCD code of 59 is:',['00111011','0101 1001','0110 1100','0101 1000'],1,'5 = 0101, 9 = 1001.'],
+['code','Which is NOT a valid BCD code?',['1001','0111','1010','0000'],2,'1010 (ten) is invalid in BCD.'],
+['code','In BCD addition, when the sum of a digit is more than 9 we add:',['3','6','9','10'],1,'Add 0110 to correct it.'],
+['code','Excess-3 code of decimal 4 is:',['0100','0111','0011','1000'],1,'4 + 3 = 7 = 0111.'],
+['code','In Gray code, consecutive numbers differ by:',['No bits','One bit','Two bits','All bits'],1,'That is why it is used in shaft encoders.'],
+['code','Gray code of binary 1011 is:',['1110','1101','1001','0110'],0,'1, 1⊕0, 0⊕1, 1⊕1 = 1110.'],
+['code','Standard ASCII uses:',['4 bits','7 bits','8 bits','16 bits'],1,'128 characters; extended ASCII uses 8.'],
+['code','The parity method can detect:',['Any number of errors','Single-bit errors','Two-bit errors only','And correct errors'],1,'One flipped bit changes the count of 1s from odd to even.'],
+['gate','Which gate gives 1 only when all inputs are 1?',['OR','AND','NOR','XOR'],1,'AND.'],
+['gate','Which gate gives 1 when its two inputs are different?',['XNOR','XOR','NAND','AND'],1,'XOR = exclusive OR.'],
+['gate','Universal gates are:',['AND and OR','XOR and XNOR','NAND and NOR','NOT and AND'],2,'Any circuit can be built from only NAND or only NOR.'],
+['gate','The output of a NOR gate is 1 when:',['Any input is 1','All inputs are 0','All inputs are 1','Inputs differ'],1,'OR gives 0 then NOT gives 1.'],
+['gate','The 7404 IC contains:',['Four NAND gates','Six inverters','Four AND gates','Four XOR gates'],1,'Hex inverter.'],
+['gate','How many NAND gates are needed to make an OR gate?',['1','2','3','4'],2,'Invert A and B (2 NANDs) then NAND them (1).'],
+['gate','Which gate is used as an equality detector?',['XOR','XNOR','NOR','OR'],1,'XNOR gives 1 when inputs are the same.'],
+['ttl','TTL devices work with a supply of:',['3.3 V','5 V','12 V','1.5 V'],1,'+5 V.'],
+['ttl','For TTL, V<sub>IH(min)</sub> is:',['0.8 V','2.0 V','2.4 V','3.5 V'],1,'Any input above 2 V is high.'],
+['ttl','The high-level noise margin V<sub>NH</sub> is:',['V<sub>OH(min)</sub> − V<sub>IH(min)</sub>','V<sub>IL(max)</sub> − V<sub>OL(max)</sub>','V<sub>IH</sub> − V<sub>IL</sub>','V<sub>CC</sub> − V<sub>OH</sub>'],0,'Output guarantee minus input requirement.'],
+['ttl','Which has the best noise margin per the lecture?',['TTL 5 V','CMOS 5 V','CMOS 3.3 V','All the same'],1,'0.9 V high and 1.17 V low.'],
+['ttl','CMOS power dissipation:',['Is constant','Increases with frequency','Decreases with frequency','Is zero'],1,'More switching = more current spikes.'],
+['ttl','A lower speed-power product means:',['Worse performance','Better performance','Higher delay','More power'],1,'SPP = delay × power; lower is better.'],
+['ttl','Fan-out of a 7400 NAND gate is:',['4','10','16','40'],1,'16 mA / 1.6 mA = 10 unit loads.'],
+['bool','According to DeMorgan, <span class="ov">AB</span> equals:',['ĀB̄','Ā + B̄','A + B','<span class="ov">A + B</span>'],1,'Break the bar, change the sign.'],
+['bool','A + AB equals:',['AB','B','A','A + B'],2,'Rule 10.'],
+['bool','A + ĀB equals:',['A','B','A + B','AB'],2,'Rule 11.'],
+['bool','A · Ā equals:',['A','1','0','Ā'],2,'Rule 8.'],
+['bool','An SOP expression is implemented with:',['OR gates feeding an AND gate','AND gates feeding an OR gate','Only NOT gates','XOR gates'],1,'Products first, then sum.'],
+['bool','A minterm is a product term that is 1 for:',['All rows','Exactly one row','Two rows','No row'],1,'Each minterm matches one input combination.'],
+['bool','For 3 variables, minterm m5 is:',['AB̄C','ĀBC̄','ABC','AB̄C̄'],0,'5 = 101 → A B̄ C.'],
+['kmap','The order of K-map rows and columns is:',['00, 01, 10, 11','00, 01, 11, 10','00, 10, 01, 11','11, 10, 01, 00'],1,'Gray code order.'],
+['kmap','A group of 4 cells in a 4-variable K-map removes how many variables?',['1','2','3','4'],1,'4 = 2², so 2 variables drop out.'],
+['kmap','In a K-map, groups must contain:',['Any number of cells','A power of 2 cells','Only odd numbers of cells','Diagonal cells'],1,'1, 2, 4, 8, 16.'],
+['kmap','A "don\'t care" (X) cell can be treated as:',['Always 1','Always 0','1 or 0, whichever helps','An error'],2,'Use it only if it makes a group bigger.'],
+['kmap','Quine-McCluskey groups minterms by:',['Their decimal value','The number of 1s','Their position on the map','Parity'],1,'Then compares neighbouring groups.'],
+['comb','A half adder has outputs:',['Sum = AB, Carry = A ⊕ B','Sum = A ⊕ B, Carry = AB','Sum = A + B, Carry = AB','Sum = AB̄, Carry = ĀB'],1,'XOR for sum, AND for carry.'],
+['comb','A full adder can be built from:',['Two half adders and an OR gate','Two XOR gates only','One half adder','Three AND gates'],0,'Plus an OR for the carry.'],
+['comb','The 74LS283 is a:',['3-to-8 decoder','4-bit parallel adder','D flip-flop','Comparator'],1,'4-bit binary adder with fast carry.'],
+['comb','Look-ahead carry is used to:',['Reduce gates','Avoid ripple-carry delay','Detect parity','Store data'],1,'Carries are computed at once from G and P.'],
+['comb','In look-ahead carry, the carry generate term is:',['A ⊕ B','AB','A + B','ĀB̄'],1,'G = AB; P = A ⊕ B.'],
+['comb','The 74XX182 is used for:',['Look-ahead carry across ALUs','Decoding','Counting','Multiplexing'],0,'Joins four 4-bit ALUs into a fast 16-bit ALU.'],
+['msi','A 3-to-8 decoder has how many outputs?',['3','6','8','16'],2,'2³ = 8.'],
+['msi','The 74XX138 outputs are:',['Active-high','Active-low','Tri-state only','Analogue'],1,'The selected output goes LOW.'],
+['msi','How many select lines does an 8-to-1 MUX need?',['2','3','4','8'],1,'2³ = 8 inputs.'],
+['msi','A multiplexer is also called a:',['Data distributor','Data selector','Code converter','Parity checker'],1,'It selects one of many inputs.'],
+['msi','A priority encoder outputs the code of:',['The lowest active input','The highest-priority active input','All active inputs','The first input pressed in time'],1,'Highest-numbered input wins.'],
+['msi','The 74LS47 is a:',['BCD-to-7-segment decoder','4-bit adder','Shift register','Comparator'],0,'Drives a 7-segment display.']
+];
+const QT={all:'All',num:'Numbers',code:'Codes',gate:'Gates',ttl:'TTL/CMOS',bool:'Boolean',kmap:'K-maps',comb:'Adders',msi:'Decoder/MUX'};
+let qf='all',answered={},right=0;
+$('qfilter').innerHTML=Object.entries(QT).map(([k,v])=>`<button type="button" data-f="${k}" aria-pressed="${k==='all'}">${v}</button>`).join('');
+$('qfilter').addEventListener('click',e=>{const b=e.target.closest('button[data-f]');if(!b)return;qf=b.dataset.f;$('qfilter').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawQuiz();});
+function drawQuiz(){const list=Q.map((q,i)=>[q,i]).filter(([q])=>qf==='all'||q[0]===qf);
+ $('quiz').innerHTML=list.map(([q,i],n)=>`<div class="q" id="q${i}"><p>${n+1}. ${q[1]}</p><div class="opts">${q[2].map((o,j)=>`<button type="button" data-q="${i}" data-o="${j}" class="${i in answered?(j===q[3]?'right':(j===answered[i]?'wrong':'')):''}">${'ABCD'[j]}. ${o}</button>`).join('')}</div><div class="why" ${i in answered?'':'hidden'}>${i in answered?(answered[i]===q[3]?'Correct. ':'Not quite. Answer: '+'ABCD'[q[3]]+'. ')+q[4]:''}</div></div>`).join('');score();}
+function score(){$('scoretxt').textContent=`Score: ${right} / ${Object.keys(answered).length} answered (${Q.length} questions)`;}
+$('quiz').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;const i=+b.dataset.q,j=+b.dataset.o;if(i in answered)return;answered[i]=j;const q=Q[i];if(j===q[3])right++;
+ const box=$('q'+i);box.querySelectorAll('button').forEach((x,k)=>{if(k===q[3])x.classList.add('right');else if(k===j)x.classList.add('wrong');});const w=box.querySelector('.why');w.hidden=false;w.innerHTML=(j===q[3]?'Correct. ':'Not quite. Answer: '+'ABCD'[q[3]]+'. ')+q[4];score();});
+$('qreset').addEventListener('click',()=>{answered={};right=0;drawQuiz();});drawQuiz();
+
+/* ---------- numericals, short, long ---------- */
+const NQ=[
+['Convert 101101.101₂ to decimal.','32 + 8 + 4 + 1 + 0.5 + 0.125 = <b>45.625₁₀</b>'],
+['Convert 213₁₀ to binary, octal and hex.','Binary <b>11010101</b>; octal (group 3s: 011 010 101) <b>325₈</b>; hex (group 4s: 1101 0101) <b>D5₁₆</b>'],
+['Write −45 in 8-bit 2\'s complement.','+45 = 00101101 → flip = 11010010 → +1 = <b>11010011</b>'],
+['Add 0101 + 0100 in 4-bit 2\'s complement. Is there overflow?','Result 1001 reads as negative although both inputs are positive (5 + 4 = 9 > 7): <b>overflow</b>.'],
+['Add 47 + 38 in BCD.','Low digits: 0111 + 1000 = 1111 (invalid) + 0110 = 1 0101 → write 0101, carry 1. High: 0100 + 0011 + 1 = 1000. Answer <b>1000 0101 = 85</b>'],
+['Convert binary 1101 to Gray, and Gray 1011 back to binary.','1101 → 1, 1⊕1, 1⊕0, 0⊕1 = <b>1011</b>. Gray 1011 → 1, 1⊕0 = 1, 1⊕1 = 0, 0⊕1 = 1 → <b>1101</b>'],
+['Represent 12.5 in IEEE 754 single precision.','12.5 = 1100.1 = 1.1001 × 2³ → sign 0, exponent 3 + 127 = 130 = 10000010, mantissa 1001 followed by 19 zeros → <b>0 10000010 10010000000000000000000</b>'],
+['A gate has V<sub>OH(min)</sub> = 2.7 V, V<sub>IH(min)</sub> = 2.0 V, V<sub>IL(max)</sub> = 0.8 V, V<sub>OL(max)</sub> = 0.5 V. Find the noise margins.','V<sub>NH</sub> = 2.7 − 2.0 = <b>0.7 V</b>; V<sub>NL</sub> = 0.8 − 0.5 = <b>0.3 V</b>'],
+['A TTL gate has I<sub>CCH</sub> = 1.5 mA, I<sub>CCL</sub> = 3 mA, V<sub>CC</sub> = 5 V and t<sub>p</sub> = 10 ns. Find P<sub>D</sub> and SPP.','P<sub>D</sub> = 5 × (1.5 + 3)/2 = <b>11.25 mW</b>; SPP = 10 ns × 11.25 mW = <b>112.5 pJ</b>'],
+['I<sub>OL</sub> = 8 mA, I<sub>IL</sub> = 0.4 mA, I<sub>OH</sub> = 400 µA, I<sub>IH</sub> = 20 µA. Find the fan-out.','8/0.4 = 20 and 400/20 = 20 → fan-out = <b>20 unit loads</b> (take the smaller if they differ)'],
+['Simplify F(A,B,C,D) = Σm(0, 2, 8, 10) with a K-map.','The four corners form one group → <b>F = B̄D̄</b>'],
+['Simplify F(A,B,C,D) = Σm(0, 2, 5, 7, 8, 10, 13, 15).','Corners → B̄D̄; middle block 5, 7, 13, 15 → BD. <b>F = BD + B̄D̄</b> (= B ⊙ D)']
+];
+$('numqa').innerHTML=NQ.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
+const SQ=[
+['Differentiate between analogue and digital quantities.','Analogue quantities change continuously over a range (temperature, light). Digital quantities are discrete values measured at fixed intervals (samples). Digital systems use two voltage levels (0 V and +5 V) for 0 and 1.'],
+['Why are NAND and NOR called universal gates?','Because any logic function (NOT, AND, OR, etc.) can be built using only NAND gates or only NOR gates. E.g. NOT A = A NAND A.'],
+['State DeMorgan\'s theorems.','The complement of a product equals the sum of the complements: <span class="ov">AB</span> = Ā + B̄. The complement of a sum equals the product of the complements: <span class="ov">A + B</span> = ĀB̄.'],
+['Define noise margin and write its formulas.','Noise margin is a measure of a circuit\'s immunity to noise. V<sub>NH</sub> = V<sub>OH(min)</sub> − V<sub>IH(min)</sub>; V<sub>NL</sub> = V<sub>IL(max)</sub> − V<sub>OL(max)</sub>. TTL: 0.4 V and 0.4 V; CMOS 5 V: 0.9 V and 1.17 V.'],
+['What is propagation delay? Name its two types.','The delay between an input change and the resulting output change. t<sub>PHL</sub>: output goes high to low; t<sub>PLH</sub>: output goes low to high, measured at 50% points.'],
+['What is fan-out?','The maximum number of inputs of the same logic family that one gate output can drive while keeping its output levels within limits. For the 7400 it is 10 unit loads.'],
+['Differentiate between SOP and POS.','SOP is a sum (OR) of product (AND) terms, e.g. AB + ĀC, built AND-OR. POS is a product of sum terms, e.g. (A + B)(Ā + C), built OR-AND.'],
+['What is a don\'t-care condition?','An input combination that never occurs (e.g. invalid BCD codes), marked X. It can be taken as 1 or 0, whichever gives a simpler expression.'],
+['What is a multiplexer? Why is it called a data selector?','A MUX has many data inputs and one output. Its n select lines choose which of the 2ⁿ inputs is connected to the output, so it selects data. E.g. 74X151 is an 8-to-1 MUX with 3 select lines.'],
+['Differentiate between a decoder and an encoder.','A decoder converts an n-bit code into one active output out of 2ⁿ (e.g. 74XX138, 3-to-8). An encoder does the opposite: one active input out of many becomes its binary code (e.g. 74LS147 decimal-to-BCD). A priority encoder gives the code of the highest active input.'],
+['What is carry look-ahead and why is it used?','In a parallel adder each carry waits for the previous one (ripple carry), which is slow. Look-ahead computes every carry directly from Generate G = AB and Propagate P = A ⊕ B (C_out = G + P·C_in), so all carries are ready at once.'],
+['Differentiate between a half adder and a full adder.','A half adder adds two bits (Sum = A ⊕ B, Carry = AB). A full adder adds two bits and a carry-in (Sum = A ⊕ B ⊕ Cin, Cout = AB + Cin(A ⊕ B)); it can be made of two half adders and an OR gate.']
+];
+$('shortqa').innerHTML=SQ.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
+const LQ=[
+['Explain number systems and conversions with examples (binary, octal, hex, decimal, fractions).','<ol><li>Define base, weight, MSB/LSB.</li><li>Sum of weights (binary → decimal) with an example and a fraction.</li><li>Repeated division (decimal → binary/octal/hex) with a table.</li><li>Repeated multiplication for fractions (0.625).</li><li>Grouping shortcuts for octal (3 bits) and hex (4 bits).</li></ol>'],
+['Explain signed number representation and overflow.','<ol><li>Sign bit idea.</li><li>Sign-magnitude, 1\'s and 2\'s complement of one number (e.g. −25).</li><li>Why 2\'s complement: subtraction by addition, one zero.</li><li>Range for n bits.</li><li>Overflow rule with a 4-bit example.</li></ol>'],
+['Explain logic gates with symbols, truth tables and expressions. Show why NAND is universal.','<ol><li>Draw all 7 gate symbols with expressions and truth tables.</li><li>Build NOT, AND and OR from NANDs (with diagrams).</li><li>Give an application of each (fan alarm, door alarm, washing machine).</li></ol>'],
+['Simplify a 4-variable function using a K-map (and/or Boolean rules).','<ol><li>Draw the map with 00, 01, 11, 10 labels.</li><li>Fill the 1s (and Xs).</li><li>Draw the largest groups, mention wrap-around.</li><li>Write a term per group and the final SOP.</li><li>Optionally draw the gate circuit.</li></ol>'],
+['Explain half adder, full adder, parallel adder and look-ahead carry.','<ol><li>Truth tables and expressions of half and full adders.</li><li>Circuit diagrams; full adder from 2 half adders.</li><li>4-bit parallel adder (74LS283) and ripple carry delay.</li><li>Generate/propagate and C1, C2 expressions.</li></ol>'],
+['Explain decoders, encoders and multiplexers with chips.','<ol><li>Definition, block diagram and truth table of each.</li><li>Expression of a 4-to-1 MUX.</li><li>Chips: 74XX138, 74LS147, 74XX148, 74X151, 74X157.</li><li>A real-life application for each.</li></ol>'],
+['Design a 2-bit comparator, or an odd-parity generator for 4 data bits.','<ol><li>Write the function table (all 16 input rows).</li><li>Map each output on a K-map.</li><li>Write the simplified expressions (A=B uses XNOR; parity uses XOR/XNOR).</li><li>Draw the gate circuit.</li></ol>'],
+];
+$('longqa').innerHTML=LQ.map(q=>`<details><summary>${q[0]}</summary>${q[1]}</details>`).join('');
+/* ---------- mock paper ---------- */
+const shuf=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;};
+let mk=null;
+function newPaper(){
+ const mq=shuf(Q.map((_,i)=>i)).slice(0,27);
+ const sp=shuf([...SQ,...NQ]).slice(0,3);const lp=shuf(LQ).slice(0,3);
+ mk={mq,ans:{},done:false};
+ $('mpaper').innerHTML=`<h4 style="margin-top:0">Section A: 27 MCQs</h4><div class="qz">${mq.map((qi,n)=>{const q=Q[qi];return `<div class="q" id="mq${n}"><p>${n+1}. ${q[1]}</p><div class="opts">${q[2].map((o,j)=>`<button type="button" data-n="${n}" data-o="${j}">${'ABCD'[j]}. ${o}</button>`).join('')}</div><div class="why" hidden></div></div>`;}).join('')}</div><div class="mres" id="mres" aria-live="polite">0 / 27 answered</div><h4>Section B: 3 short questions</h4>${sp.map((q,i)=>`<details><summary>Q${i+1}. ${q[0]}</summary><p><b>Model answer:</b> ${q[1]}</p></details>`).join('')}<h4>Section C: 3 long questions</h4>${lp.map((q,i)=>`<details><summary>Q${i+1}. ${q[0]}</summary><p><b>How to answer:</b></p>${q[1]}</details>`).join('')}`;
+}
+$('mpaper').addEventListener('click',e=>{const b=e.target.closest('button[data-n]');if(!b||!mk||mk.done)return;const n=+b.dataset.n;mk.ans[n]=+b.dataset.o;
+ $('mq'+n).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+ $('mq'+n).querySelectorAll('button').forEach(x=>x.style.outline=x===b?'3px solid var(--blue)':'');
+ $('mres').textContent=`${Object.keys(mk.ans).length} / 27 answered`;});
+$('msub').addEventListener('click',()=>{if(!mk||mk.done)return;mk.done=true;let r=0;
+ mk.mq.forEach((qi,n)=>{const q=Q[qi];const a=mk.ans[n];const box=$('mq'+n);if(a===q[3])r++;
+  box.querySelectorAll('button').forEach((x,k)=>{x.style.outline='';if(k===q[3])x.classList.add('right');else if(k===a)x.classList.add('wrong');});
+  const w=box.querySelector('.why');w.hidden=false;w.innerHTML=(a===undefined?'Not answered. Answer: '+'ABCD'[q[3]]+'. ':a===q[3]?'Correct. ':'Not quite. Answer: '+'ABCD'[q[3]]+'. ')+q[4];});
+ $('mres').textContent=`Score: ${r} / 27 (${Math.round(r/27*100)}%)${r>=20?'. Well done!':r>=14?'. Good, now revise the red ones.':'. Revise the topics of the red ones, then try a new paper.'}`;
+ $('mres').scrollIntoView({block:'center'});});
+$('mnew').addEventListener('click',()=>{newPaper();$('mock').scrollIntoView();});
+newPaper();
+}
+</script>
+</body>
+</html>
